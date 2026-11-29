@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1-Gram Gold Jewellery Collection | SAKI Collections</title>
+  <meta name="description" content="Explore SAKI Collections 1-Gram Gold Jewellery: Jhumkas, Earrings, Necklaces, Black Beads, Chains, Pendants, Antique, Daily Wear, Bridal Jewellery &amp; Bangles." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page-mode="jewellery">
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-eyebrow">SAKI Collections</div>
+        <h1 id="page-hero-title">1-Gram Gold Jewellery Collection</h1>
+        <p>Handpicked temple, antique, bridal, and daily-wear ornaments finished with radiant 1-gram gold polish. Book any piece directly via WhatsApp.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div id="category-pills" class="category-pills" role="tablist" aria-label="Jewellery categories"></div>
+
+          <div class="toolbar-controls">
+            <span id="catalog-count" class="toolbar-count">Loading jewellery...</span>
+            <div class="toolbar-right">
+              <input type="search" id="inline-filter-input" class="toolbar-select" placeholder="Filter jewellery..." aria-label="Filter jewellery by keyword" />
+              <label class="checkbox-label">
+                <input type="checkbox" id="hide-oos-checkbox" />
+                In stock only
+              </label>
+              <select id="catalog-sort" class="toolbar-select" aria-label="Sort products">
+                <option value="featured">Sort: Featured</option>
+                <option value="newest">Sort: Newest First</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="catalog-products-grid" class="products-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script type="module" src="js/catalog-page.js"></script>
+</body>
+</html>

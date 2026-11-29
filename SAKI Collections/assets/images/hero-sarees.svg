@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#28030c"/>
+      <stop offset="55%" stop-color="#4e091b"/>
+      <stop offset="100%" stop-color="#210209"/>
+    </linearGradient>
+    <linearGradient id="silkFold1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8b1734"/>
+      <stop offset="50%" stop-color="#5d0a1f"/>
+      <stop offset="100%" stop-color="#3a0411"/>
+    </linearGradient>
+    <linearGradient id="zari" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff0bc"/>
+      <stop offset="40%" stop-color="#d8b354"/>
+      <stop offset="80%" stop-color="#a87f22"/>
+      <stop offset="100%" stop-color="#f3d889"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sbg)"/>
+  <!-- Cascading Silk Saree Folds -->
+  <path d="M720 0 L1600 0 L1600 900 L640 900 C740 620 790 320 720 0 Z" fill="url(#silkFold1)"/>
+  <path d="M840 0 C900 320 820 640 740 900 L960 900 C1050 610 1120 310 1060 0 Z" fill="#6b0f26" opacity="0.85"/>
+  <path d="M1080 0 C1140 310 1070 610 990 900 L1230 900 C1310 610 1370 300 1320 0 Z" fill="#4f0719" opacity="0.85"/>
+  <!-- Champagne Gold Zari Border Bands -->
+  <path d="M720 0 C785 320 735 620 640 900" fill="none" stroke="url(#zari)" stroke-width="26"/>
+  <path d="M750 0 C815 320 765 620 670 900" fill="none" stroke="url(#zari)" stroke-width="5" stroke-dasharray="14 8"/>
+  <path d="M1320 0 C1370 300 1310 610 1230 900" fill="none" stroke="url(#zari)" stroke-width="18" opacity="0.8"/>
+  <!-- Woven Gold Butti Motifs -->
+  <g fill="url(#zari)" opacity="0.72">
+    <path d="M980 220 l12 -18 l12 18 l-12 18 z"/>
+    <path d="M1140 160 l12 -18 l12 18 l-12 18 z"/>
+    <path d="M1030 420 l14 -20 l14 20 l-14 20 z"/>
+    <path d="M1220 380 l14 -20 l14 20 l-14 20 z"/>
+    <path d="M950 640 l12 -18 l12 18 l-12 18 z"/>
+    <path d="M1160 610 l14 -20 l14 20 l-14 20 z"/>
+    <path d="M1420 260 l12 -18 l12 18 l-12 18 z"/>
+    <path d="M1440 520 l12 -18 l12 18 l-12 18 z"/>
+  </g>
+</svg>
