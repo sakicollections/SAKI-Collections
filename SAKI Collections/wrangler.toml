@@ -1,0 +1,9 @@
+name = "saki-collections"
+compatibility_date = "2026-11-01"
+pages_build_output_dir = "."
+
+# Bind a Cloudflare KV namespace named SAKI_KV in the Cloudflare Pages Dashboard:
+# Settings -> Functions -> KV namespace bindings -> Variable name: SAKI_KV
+# [[kv_namespaces]]
+# binding = "SAKI_KV"
+# id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"

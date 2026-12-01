@@ -1,0 +1,459 @@
+/* ==========================================================================
+   SAKI Collections — Shared Header, Footer, Search, Product Cards & Modal
+   ========================================================================== */
+
+import {
+  JEWELLERY_CATEGORIES,
+  SAREE_CATEGORIES,
+  formatINR,
+  buildWhatsAppBookingUrl,
+  buildWhatsAppChatUrl
+} from './store.js';
+
+export function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+const WHATSAPP_ICON = `<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.51 2 2.04 6.47 2.04 11.99c0 1.76.46 3.48 1.33 5L2 22l5.15-1.35a9.95 9.95 0 0 0 4.88 1.27h.01c5.51 0 9.98-4.47 9.98-9.98A9.98 9.98 0 0 0 12.03 2Zm5.8 14.15c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.26-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.59.83 2.03.9 2.18.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.14.47.12.64-.07.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.01.96.3.15.49.22.56.34.07.13.07.72-.17 1.4Z"/></svg>`;
+
+export function renderHeader(activePage, catalog) {
+  const settings = catalog.settings;
+  const waHref = buildWhatsAppChatUrl(
+    'Hello Saki Collections! I would like to enquire about your Jewellery and Sarees.',
+    settings.whatsappNumber
+  );
+
+  const jewelleryLinks = JEWELLERY_CATEGORIES.map(
+    (cat) => `<a href="jewellery.html?category=${encodeURIComponent(cat)}">${escapeHtml(cat)}</a>`
+  ).join('');
+
+  const sareeLinks = SAREE_CATEGORIES.map(
+    (cat) => `<a href="sarees.html?category=${encodeURIComponent(cat)}">${escapeHtml(cat)}</a>`
+  ).join('');
+
+  const headerHost = document.getElementById('site-header-mount');
+  if (!headerHost) return;
+
+  headerHost.innerHTML = `
+    <div class="announcement-bar">
+      <span><strong>Prepaid Orders Only (No COD)</strong> • Accept PhonePe, Google Pay &amp; UPI • Book via WhatsApp: <strong>${escapeHtml(settings.phoneDisplay)}</strong></span>
+    </div>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-logo" aria-label="SAKI Collections Home">
+          <span class="brand-crest" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+              <path d="M18 3L22.5 11.5L32 13L25 19.5L26.8 29L18 24.4L9.2 29L11 19.5L4 13L13.5 11.5L18 3Z" stroke="#EBD69B" stroke-width="1.8" fill="rgba(235,214,155,0.18)"/>
+              <circle cx="18" cy="17.5" r="4" fill="#EBD69B"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">SAKI Collections</span>
+            <span class="brand-tagline">Your Style, Our Passion.</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary navigation">
+          <div class="nav-item">
+            <a href="index.html" class="nav-link ${activePage === 'home' ? 'active' : ''}">Home</a>
+          </div>
+          <div class="nav-item">
+            <a href="jewellery.html" class="nav-link ${activePage === 'jewellery' ? 'active' : ''}">
+              Jewellery
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
+            </a>
+            <div class="nav-dropdown wide" role="menu">
+              ${jewelleryLinks}
+              <a href="jewellery.html" class="dropdown-all">View All 1-Gram Gold Jewellery →</a>
+            </div>
+          </div>
+          <div class="nav-item">
+            <a href="sarees.html" class="nav-link ${activePage === 'sarees' ? 'active' : ''}">
+              Sarees
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
+            </a>
+            <div class="nav-dropdown" role="menu">
+              ${sareeLinks}
+              <a href="sarees.html" class="dropdown-all">View All Sarees →</a>
+            </div>
+          </div>
+          <div class="nav-item">
+            <a href="new-arrivals.html" class="nav-link ${activePage === 'new-arrivals' ? 'active' : ''}">New Arrivals</a>
+          </div>
+          <div class="nav-item">
+            <a href="contact.html" class="nav-link ${activePage === 'contact' ? 'active' : ''}">Contact Us</a>
+          </div>
+        </nav>
+
+        <div class="header-actions">
+          <div class="search-box">
+            <input type="search" id="global-search-input" class="search-input" placeholder="Search jewellery, sarees..." aria-label="Search products" autocomplete="off" />
+            <button type="button" id="global-search-btn" class="search-btn" aria-label="Submit search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            </button>
+            <div id="search-results-dropdown" class="search-results-dropdown" role="listbox"></div>
+          </div>
+
+          <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="header-whatsapp-btn" title="Chat on WhatsApp (${escapeHtml(settings.phoneDisplay)})" aria-label="Contact SAKI Collections on WhatsApp">
+            ${WHATSAPP_ICON}
+          </a>
+
+          <button type="button" id="mobile-menu-open" class="mobile-menu-toggle" aria-label="Open navigation menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop"></div>
+    <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile menu">
+      <div class="mobile-drawer-header">
+        <span class="brand-name" style="font-size:1.25rem;">SAKI Collections</span>
+        <button type="button" id="mobile-menu-close" aria-label="Close menu" style="padding:6px 10px;border:1px solid var(--border);border-radius:8px;">✕</button>
+      </div>
+      <div style="margin-bottom:16px;">
+        <form id="mobile-search-form" style="display:flex;gap:8px;">
+          <input type="search" id="mobile-search-input" class="form-control" placeholder="Search products..." aria-label="Search products mobile" />
+          <button type="submit" class="btn btn-primary" style="padding:0 16px;border-radius:10px;">Go</button>
+        </form>
+      </div>
+      <div class="mobile-nav-group">
+        <a href="index.html" class="mobile-nav-link">Home</a>
+        <a href="new-arrivals.html" class="mobile-nav-link">New Arrivals</a>
+        <a href="jewellery.html" class="mobile-nav-link">All Jewellery</a>
+        <div class="mobile-sublinks">${jewelleryLinks}</div>
+        <a href="sarees.html" class="mobile-nav-link">All Sarees</a>
+        <div class="mobile-sublinks">${sareeLinks}</div>
+        <a href="contact.html" class="mobile-nav-link">Contact Us</a>
+      </div>
+      <div style="margin-top:auto;padding-top:16px;border-top:1px solid var(--border);">
+        <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="width:100%;">
+          ${WHATSAPP_ICON} Chat on WhatsApp
+        </a>
+      </div>
+    </aside>
+  `;
+
+  setupHeaderInteractions(catalog);
+}
+
+function setupHeaderInteractions(catalog) {
+  const input = document.getElementById('global-search-input');
+  const btn = document.getElementById('global-search-btn');
+  const dropdown = document.getElementById('search-results-dropdown');
+  const openBtn = document.getElementById('mobile-menu-open');
+  const closeBtn = document.getElementById('mobile-menu-close');
+  const backdrop = document.getElementById('mobile-drawer-backdrop');
+  const drawer = document.getElementById('mobile-drawer');
+  const mobileForm = document.getElementById('mobile-search-form');
+  const mobileInput = document.getElementById('mobile-search-input');
+
+  const closeDrawer = () => {
+    drawer?.classList.remove('open');
+    backdrop?.classList.remove('open');
+  };
+  openBtn?.addEventListener('click', () => {
+    drawer?.classList.add('open');
+    backdrop?.classList.add('open');
+  });
+  closeBtn?.addEventListener('click', closeDrawer);
+  backdrop?.addEventListener('click', closeDrawer);
+
+  const navigateToSearch = (query) => {
+    const q = query.trim();
+    if (!q) return;
+    window.location.href = `search.html?q=${encodeURIComponent(q)}`;
+  };
+
+  btn?.addEventListener('click', () => navigateToSearch(input?.value || ''));
+  input?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      navigateToSearch(input.value);
+    }
+  });
+  mobileForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    navigateToSearch(mobileInput?.value || '');
+  });
+
+  if (input && dropdown) {
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      if (q.length < 2) {
+        dropdown.classList.remove('open');
+        dropdown.innerHTML = '';
+        return;
+      }
+      const matches = catalog.products
+        .filter((p) =>
+          `${p.name} ${p.category} ${p.collection} ${p.description}`.toLowerCase().includes(q)
+        )
+        .slice(0, 6);
+
+      if (!matches.length) {
+        dropdown.innerHTML = `<div style="padding:16px;font-size:0.85rem;color:var(--muted);text-align:center;">No products found for "${escapeHtml(input.value)}"</div>`;
+        dropdown.classList.add('open');
+        return;
+      }
+
+      dropdown.innerHTML =
+        matches
+          .map(
+            (p) => `
+          <button type="button" class="search-result-item" data-qv-id="${escapeHtml(p.id)}">
+            <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" />
+            <div class="search-result-meta">
+              <div class="search-result-title">${escapeHtml(p.name)}</div>
+              <div class="search-result-sub">${escapeHtml(p.collection)} • ${escapeHtml(p.category)}</div>
+            </div>
+            <div class="search-result-price">₹${formatINR(p.price)}</div>
+          </button>`
+          )
+          .join('') +
+        `<a href="search.html?q=${encodeURIComponent(input.value.trim())}" style="display:block;padding:10px 14px;text-align:center;font-size:0.82rem;font-weight:700;color:var(--maroon-800);background:var(--ivory);">View all results →</a>`;
+
+      dropdown.classList.add('open');
+
+      dropdown.querySelectorAll('[data-qv-id]').forEach((item) => {
+        item.addEventListener('click', () => {
+          const prod = catalog.products.find((p) => p.id === item.dataset.qvId);
+          if (prod) {
+            dropdown.classList.remove('open');
+            openQuickView(prod, catalog.settings);
+          }
+        });
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.search-box')) {
+        dropdown.classList.remove('open');
+      }
+    });
+  }
+}
+
+export function renderFooter(catalog) {
+  const s = catalog.settings;
+  const waHref = buildWhatsAppChatUrl(
+    'Hello Saki Collections! I have a question regarding your products.',
+    s.whatsappNumber
+  );
+
+  const footerHost = document.getElementById('site-footer-mount');
+  if (!footerHost) return;
+
+  footerHost.innerHTML = `
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand-name">SAKI Collections</div>
+            <div class="footer-tagline">Your Style, Our Passion.</div>
+            <p class="footer-about">
+              Curated 1-gram gold temple &amp; bridal jewellery alongside traditional, silk, and designer sarees from Rampally, Secunderabad. Prepaid orders via PhonePe, Google Pay &amp; UPI with dedicated WhatsApp booking assistance.
+            </p>
+            <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="padding:9px 18px;font-size:0.82rem;">
+              ${WHATSAPP_ICON} Book on WhatsApp
+            </a>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Jewellery</h3>
+            <ul class="footer-links">
+              <li><a href="jewellery.html">All Jewellery</a></li>
+              <li><a href="jewellery.html?category=Jhumkas">Jhumkas</a></li>
+              <li><a href="jewellery.html?category=Necklaces">Necklaces</a></li>
+              <li><a href="jewellery.html?category=Black%20Beads">Black Beads</a></li>
+              <li><a href="jewellery.html?category=Antique%20Jewellery">Antique Jewellery</a></li>
+              <li><a href="jewellery.html?category=Bridal%20Jewellery">Bridal Jewellery</a></li>
+              <li><a href="jewellery.html?category=Bangles">Bangles</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Sarees</h3>
+            <ul class="footer-links">
+              <li><a href="sarees.html">All Sarees</a></li>
+              <li><a href="sarees.html?category=Daily%20Wear%20Sarees">Daily Wear Sarees</a></li>
+              <li><a href="sarees.html?category=Traditional%20Sarees">Traditional Sarees</a></li>
+              <li><a href="sarees.html?category=Silk%20Sarees">Silk Sarees</a></li>
+              <li><a href="sarees.html?category=Fancy%20Sarees">Fancy Sarees</a></li>
+              <li><a href="sarees.html?category=Designer%20Sarees">Designer Sarees</a></li>
+              <li><a href="sarees.html?category=Festive%20Sarees">Festive Sarees</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Policies &amp; Support</h3>
+            <ul class="footer-links">
+              <li><a href="new-arrivals.html">New Arrivals</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="policies.html#privacy">Privacy Policy</a></li>
+              <li><a href="policies.html#terms">Terms &amp; Conditions</a></li>
+              <li><a href="policies.html#shipping">Shipping Policy</a></li>
+              <li><a href="policies.html#returns">Return Policy</a></li>
+              <li><a href="admin.html">Admin Dashboard</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Connect With Us</h3>
+            <ul class="footer-links">
+              <li><a href="${waHref}" target="_blank" rel="noopener noreferrer">WhatsApp: ${escapeHtml(s.phoneDisplay)}</a></li>
+              <li><a href="mailto:${escapeHtml(s.email)}">${escapeHtml(s.email)}</a></li>
+              <li><a href="${escapeHtml(s.instagramJewels)}" target="_blank" rel="noopener noreferrer">Instagram: @${escapeHtml(s.instagramJewelsHandle)}</a></li>
+              <li><a href="${escapeHtml(s.instagramSarees)}" target="_blank" rel="noopener noreferrer">Instagram: @${escapeHtml(s.instagramSareesHandle)}</a></li>
+              <li><a href="${escapeHtml(s.youtubeUrl)}" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+              <li><a href="${escapeHtml(s.facebookUrl)}" target="_blank" rel="noopener noreferrer">Facebook Page</a></li>
+              <li><a href="${escapeHtml(s.whatsappChannelUrl)}" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© ${new Date().getFullYear()} SAKI Collections • Rampally, Secunderabad, Telangana 501301</span>
+          <span>Prepaid Orders Only (PhonePe / Google Pay / UPI) • No Cash on Delivery</span>
+        </div>
+      </div>
+    </footer>
+
+    <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="floating-whatsapp" aria-label="WhatsApp Booking Support">
+      ${WHATSAPP_ICON}
+      <span>Book on WhatsApp</span>
+    </a>
+
+    <div id="quickview-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+      <div class="modal-dialog">
+        <button type="button" id="qv-close" class="modal-close" aria-label="Close product preview">✕</button>
+        <div id="qv-content"></div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('qv-close')?.addEventListener('click', closeQuickView);
+  document.getElementById('quickview-modal')?.addEventListener('click', (e) => {
+    if (e.target.id === 'quickview-modal') closeQuickView();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeQuickView();
+  });
+}
+
+export function renderProductGrid(container, products, settings, emptyTitle = 'No products found', emptyMsg = 'Try selecting a different category or search keyword.') {
+  if (!container) return;
+
+  if (!products.length) {
+    container.className = '';
+    container.innerHTML = `
+      <div class="empty-state">
+        <h3>${escapeHtml(emptyTitle)}</h3>
+        <p>${escapeHtml(emptyMsg)}</p>
+        <a href="index.html" class="btn btn-primary">Explore Collections</a>
+      </div>
+    `;
+    return;
+  }
+
+  container.className = 'products-grid';
+  container.innerHTML = products
+    .map((p) => {
+      const waLink = buildWhatsAppBookingUrl(p, settings.whatsappNumber);
+      const isOos = Boolean(p.outOfStock);
+      const badges = [
+        p.isNewArrival ? '<span class="badge badge-new">New Arrival</span>' : '',
+        p.isBestSeller ? '<span class="badge badge-best">Best Seller</span>' : '',
+        isOos ? '<span class="badge badge-oos">Out of Stock</span>' : ''
+      ]
+        .filter(Boolean)
+        .join('');
+
+      return `
+        <article class="product-card" data-product-id="${escapeHtml(p.id)}">
+          <div class="product-media" data-open-qv="${escapeHtml(p.id)}">
+            <div class="product-badges">${badges}</div>
+            <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" />
+            <span class="quick-view-chip">Quick View</span>
+          </div>
+          <div class="product-body">
+            <div class="product-category-tag">${escapeHtml(p.category)}</div>
+            <h3 class="product-title" data-open-qv="${escapeHtml(p.id)}">${escapeHtml(p.name)}</h3>
+            <p class="product-desc">${escapeHtml(p.description)}</p>
+            <div class="product-price-row">
+              <span class="product-price">₹${formatINR(p.price)}</span>
+              <span class="product-prepaid-note">Prepaid UPI</span>
+            </div>
+            ${
+              isOos
+                ? `<button type="button" class="btn btn-disabled product-book-btn" disabled>Out of Stock</button>`
+                : `<a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp product-book-btn">
+                    ${WHATSAPP_ICON} Book on WhatsApp
+                  </a>`
+            }
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+
+  container.querySelectorAll('[data-open-qv]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const product = products.find((item) => item.id === el.dataset.openQv);
+      if (product) openQuickView(product, settings);
+    });
+  });
+}
+
+export function openQuickView(product, settings) {
+  const modal = document.getElementById('quickview-modal');
+  const content = document.getElementById('qv-content');
+  if (!modal || !content) return;
+
+  const isOos = Boolean(product.outOfStock);
+  const waLink = buildWhatsAppBookingUrl(product, settings.whatsappNumber);
+
+  content.innerHTML = `
+    <div class="quickview-grid">
+      <div class="quickview-media">
+        <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" />
+      </div>
+      <div class="quickview-body">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <span class="badge badge-best">${escapeHtml(product.collection)} • ${escapeHtml(product.category)}</span>
+          ${product.isNewArrival ? '<span class="badge badge-new">New Arrival</span>' : ''}
+          ${isOos ? '<span class="badge badge-oos">Out of Stock</span>' : ''}
+        </div>
+        <h2 id="qv-title" class="font-display" style="font-size:1.9rem;color:var(--maroon-900);line-height:1.15;">${escapeHtml(product.name)}</h2>
+        <div class="quickview-price">₹${formatINR(product.price)}</div>
+        <p style="font-size:0.93rem;color:var(--ink-soft);line-height:1.65;">${escapeHtml(product.description)}</p>
+        <div class="quickview-payment-box">
+          <strong>Prepaid Orders Only (No Cash on Delivery)</strong><br/>
+          Click <em>Book on WhatsApp</em> to confirm stock availability. Our team will share our official PhonePe, Google Pay, or UPI payment details directly on WhatsApp.
+        </div>
+        ${
+          isOos
+            ? `<button type="button" class="btn btn-disabled" disabled style="width:100%;padding:14px;">Currently Out of Stock</button>`
+            : `<a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="width:100%;padding:14px;">
+                ${WHATSAPP_ICON} Book on WhatsApp — ₹${formatINR(product.price)}
+              </a>`
+        }
+      </div>
+    </div>
+  `;
+
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+export function closeQuickView() {
+  const modal = document.getElementById('quickview-modal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+}

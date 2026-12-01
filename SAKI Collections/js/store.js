@@ -1,0 +1,417 @@
+/* ==========================================================================
+   SAKI Collections — Catalog Store, IndexedDB Fallback & WhatsApp Helpers
+   ========================================================================== */
+
+export const JEWELLERY_CATEGORIES = [
+  'Jhumkas',
+  'Earrings',
+  'Necklaces',
+  'Black Beads',
+  'Chains',
+  'Pendants',
+  'Antique Jewellery',
+  'Daily Wear Jewellery',
+  'Bridal Jewellery',
+  'Bangles'
+];
+
+export const SAREE_CATEGORIES = [
+  'Daily Wear Sarees',
+  'Traditional Sarees',
+  'Silk Sarees',
+  'Fancy Sarees',
+  'Designer Sarees',
+  'Festive Sarees'
+];
+
+export const DEFAULT_SETTINGS = {
+  businessName: 'SAKI Collections',
+  tagline: 'Your Style, Our Passion.',
+  whatsappNumber: '919849156281',
+  phoneDisplay: '+91 98491 56281',
+  email: 'sakicollections.official@gmail.com',
+  location: 'Rampally, Secunderabad, Telangana 501301',
+  instagramJewels: 'https://www.instagram.com/saki_jewels.collections/',
+  instagramJewelsHandle: 'saki_jewels.collections',
+  instagramSarees: 'https://www.instagram.com/saki_traditional.drapes/',
+  instagramSareesHandle: 'saki_traditional.drapes',
+  youtubeUrl: 'https://www.youtube.com/@sakicollections',
+  facebookUrl: 'https://www.facebook.com/sakicollections',
+  whatsappChannelUrl: 'https://whatsapp.com/channel/0029VaSakiCollections'
+};
+
+export const FALLBACK_PRODUCTS = [
+  {
+    id: 'jwl-jhumka-01',
+    name: 'Lakshmi Temple Kemp Jhumkas',
+    collection: 'Jewellery',
+    category: 'Jhumkas',
+    price: 1299,
+    description: '1-gram gold micro-plated temple jhumkas adorned with ruby kemp stones and freshwater pearl drops.',
+    image: 'assets/images/jhumkas.svg',
+    isNewArrival: true,
+    isBestSeller: true,
+    outOfStock: false,
+    createdAt: '2026-11-20T10:00:00.000Z'
+  },
+  {
+    id: 'jwl-earring-01',
+    name: 'Royal Emerald Chandbali Earrings',
+    collection: 'Jewellery',
+    category: 'Earrings',
+    price: 1150,
+    description: 'Handcrafted crescent chandbali earrings in champagne gold finish with emerald beads and pearl clusters.',
+    image: 'assets/images/earrings.svg',
+    isNewArrival: true,
+    isBestSeller: false,
+    outOfStock: false,
+    createdAt: '2026-11-21T10:00:00.000Z'
+  },
+  {
+    id: 'jwl-necklace-01',
+    name: 'Goddess Lakshmi Heritage Choker',
+    collection: 'Jewellery',
+    category: 'Necklaces',
+    price: 2499,
+    description: 'Richly sculpted 1-gram gold temple choker set with ruby stones, gold ghungroo drops, and matching studs.',
+    image: 'assets/images/necklaces.svg',
+    isNewArrival: true,
+    isBestSeller: true,
+    outOfStock: false,
+    createdAt: '2026-11-22T10:00:00.000Z'
+  },
+  {
+    id: 'jwl-blackbeads-01',
+    name: 'Nallapusalu Two-Line Mangalsutra',
+    collection: 'Jewellery',
+    category: 'Black Beads',
+    price: 899,
+    description: 'Classic South Indian black beads chain paired with an intricate 1-gram gold Lakshmi coin pendant.',
+    image: 'assets/images/black-beads.svg',
+    isNewArrival: false,
+    isBestSeller: true,
+    outOfStock: false,
+    createdAt: '2026-11-12T10:00:00.000Z'
+  },
+  {
+    id: 'jwl-chain-01',
+    name: 'Mayuri Moggapu Gold-Look Chain',
+    collection: 'Jewellery',
+    category: 'Chains',
+    price: 1399,
+    description: 'Traditional 24-inch moggapu chain featuring delicate peacock side motifs and lustrous 1-gram gold polish.',
+    image: 'assets/images/chains.svg',
+    isNewArrival: false,
+    isBestSeller: true,
+    outOfStock: false,
+    createdAt: '2026-11-10T10:00:00.000Z'
+  },
+  {
+    id: 'jwl-pendant-01',
+    name: 'Peacock Kemp Pendant & Stud Set',
+    collection: 'Jewellery',
+    category: 'Pendants',
+    price: 999,
+    description: 'Artisanal peacock motif pendant studded with ruby kemp stones and pearl drops on a sleek gold chain.',
+    image: 'assets/images/pendants.svg',
+    isNewArrival: true,
+    isBestSeller: false,
+    outOfStock: false,
+    createdAt: '2026-11-23T10:00:00.000Z'
+  },
+  {
+    id: 'jwl-antique-01',
+    name: 'Nakshi Matte Antique Kasu Haram',
+    collection: 'Jewellery',
+    category: 'Antique Jewellery',
+    price: 3299,
+    description: 'Heirloom matte-finish antique Nakshi long haram with traditional coin detailing and matching jhumkas.',
+    image: 'assets/images/antique.svg',
+    isNewArrival: false,
+    isBestSeller: true,
+    outOfStock: false,
+    createdAt: '2026-11-08T10:00:00.000Z'
+  },
+  {
+    id: 'jwl-daily-01',
+    name: 'Everyday Pearl Drop Sleek Chain',
+    collection: 'Jewellery',
+    category: 'Daily Wear Jewellery',
+    price: 699,
+    description: 'Featherlight 1-gram gold-plated daily wear chain with delicate floral charm, skin-friendly and tarnish-resistant.',
+    image: 'assets/images/daily-wear.svg',
+    isNewArrival: false,
+    isBestSeller: false,
+    outOfStock: false,
+    createdAt: '2026-11-05T10:00:00.000Z'
+  },
+  {
+    id: 'jwl-bridal-01',
+    name: 'Maharani Grand Bridal Combo Set',
+    collection: 'Jewellery',
+    category: 'Bridal Jewellery',
+    price: 5499,
+    description: 'Complete Telugu & South Indian bridal suite: choker, long haram, jhumkas, maang tikka, and hip belt accent.',
+    image: 'assets/images/bridal.svg',
+    isNewArrival: true,
+    isBestSeller: true,
+    outOfStock: false,
+    createdAt: '2026-11-24T10:00:00.000Z'
+  },
+  {
+    id: 'jwl-bangles-01',
+    name: 'Kemp Stone Temple Kada Bangles',
+    collection: 'Jewellery',
+    category: 'Bangles',
+    price: 1450,
+    description: 'Pair of 2.4 / 2.6 / 2.8 screw-open temple kada bangles finished in antique 1-gram gold with ruby stones.',
+    image: 'assets/images/bangles.svg',
+    isNewArrival: false,
+    isBestSeller: false,
+    outOfStock: false,
+    createdAt: '2026-11-11T10:00:00.000Z'
+  },
+  {
+    id: 'sar-daily-01',
+    name: 'Champagne Linen Zari Daily Saree',
+    collection: 'Sarees',
+    category: 'Daily Wear Sarees',
+    price: 1499,
+    description: 'Breathable soft cotton-linen drape in warm champagne ivory with subtle temple border and unstitched blouse.',
+    image: 'assets/images/saree-daily.svg',
+    isNewArrival: false,
+    isBestSeller: false,
+    outOfStock: false,
+    createdAt: '2026-11-06T10:00:00.000Z'
+  },
+  {
+    id: 'sar-traditional-01',
+    name: 'Pochampally Ikkat Maroon Traditional Saree',
+    collection: 'Sarees',
+    category: 'Traditional Sarees',
+    price: 2899,
+    description: 'Handloom-inspired deep maroon traditional weave featuring classic geometric ikkat body and rich gold pallu.',
+    image: 'assets/images/saree-traditional.svg',
+    isNewArrival: true,
+    isBestSeller: true,
+    outOfStock: false,
+    createdAt: '2026-11-25T10:00:00.000Z'
+  },
+  {
+    id: 'sar-silk-01',
+    name: 'Kanjivaram Maroon & Gold Zari Silk Saree',
+    collection: 'Sarees',
+    category: 'Silk Sarees',
+    price: 4599,
+    description: 'Regal deep maroon Kanjivaram soft silk saree woven with intricate champagne gold rudraksha and peacock zari.',
+    image: 'assets/images/saree-silk.svg',
+    isNewArrival: true,
+    isBestSeller: true,
+    outOfStock: false,
+    createdAt: '2026-11-26T10:00:00.000Z'
+  },
+  {
+    id: 'sar-fancy-01',
+    name: 'Rose Gold Shimmer Organza Fancy Saree',
+    collection: 'Sarees',
+    category: 'Fancy Sarees',
+    price: 2199,
+    description: 'Lightweight party-ready organza saree with delicate scalloped cutwork border and sequin floral highlights.',
+    image: 'assets/images/saree-fancy.svg',
+    isNewArrival: true,
+    isBestSeller: false,
+    outOfStock: false,
+    createdAt: '2026-11-27T10:00:00.000Z'
+  },
+  {
+    id: 'sar-designer-01',
+    name: 'Royal Velvet Border Designer Georgette Saree',
+    collection: 'Sarees',
+    category: 'Designer Sarees',
+    price: 3499,
+    description: 'Flowing wine-maroon georgette designer drape enhanced with zardozi-inspired gold embroidery and designer blouse.',
+    image: 'assets/images/saree-designer.svg',
+    isNewArrival: false,
+    isBestSeller: true,
+    outOfStock: false,
+    createdAt: '2026-11-15T10:00:00.000Z'
+  },
+  {
+    id: 'sar-festive-01',
+    name: 'Banarasi Brocade Crimson Festive Saree',
+    collection: 'Sarees',
+    category: 'Festive Sarees',
+    price: 3899,
+    description: 'Celebration-ready Banarasi silk-blend saree with all-over gold floral jaal motifs and grand tassel pallu.',
+    image: 'assets/images/saree-festive.svg',
+    isNewArrival: true,
+    isBestSeller: false,
+    outOfStock: false,
+    createdAt: '2026-11-28T10:00:00.000Z'
+  }
+];
+
+const IDB_NAME = 'saki_collections_store';
+const IDB_VERSION = 1;
+const IDB_STORE = 'catalog_data';
+const IDB_KEY = 'catalog_v1';
+
+function openLocalDB() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) {
+      reject(new Error('IndexedDB unavailable'));
+      return;
+    }
+    const req = indexedDB.open(IDB_NAME, IDB_VERSION);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(IDB_STORE)) {
+        db.createObjectStore(IDB_STORE);
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+export async function readLocalCatalogOverride() {
+  try {
+    const db = await openLocalDB();
+    return await new Promise((resolve) => {
+      const tx = db.transaction(IDB_STORE, 'readonly');
+      const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => resolve(null);
+    });
+  } catch {
+    try {
+      const raw = localStorage.getItem(IDB_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+}
+
+export async function writeLocalCatalogOverride(catalog) {
+  try {
+    const db = await openLocalDB();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).put(catalog, IDB_KEY);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+    return true;
+  } catch {
+    try {
+      localStorage.setItem(IDB_KEY, JSON.stringify(catalog));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+}
+
+export async function clearLocalCatalogOverride() {
+  try {
+    const db = await openLocalDB();
+    await new Promise((resolve) => {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).delete(IDB_KEY);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    });
+  } catch {
+    // ignore
+  }
+  try {
+    localStorage.removeItem(IDB_KEY);
+  } catch {
+    // ignore
+  }
+}
+
+/**
+ * Loads the live catalog:
+ * 1. Tries Cloudflare Pages Function `/api/catalog` (KV-backed persistent cloud store)
+ * 2. Falls back to `data/catalog.json` + local IndexedDB override (if edited locally)
+ * 3. Falls back to built-in FALLBACK_PRODUCTS when opened via `file://`
+ */
+export async function loadCatalog() {
+  let cloudStatus = { mode: 'static', kvConnected: false };
+
+  try {
+    const apiRes = await fetch('/api/catalog', { cache: 'no-store' });
+    if (apiRes.ok) {
+      const data = await apiRes.json();
+      if (data && Array.isArray(data.products)) {
+        cloudStatus = {
+          mode: data.kvConnected ? 'cloud' : 'static',
+          kvConnected: Boolean(data.kvConnected)
+        };
+        if (data.kvConnected || data.products.length > 0) {
+          return {
+            products: data.products,
+            settings: { ...DEFAULT_SETTINGS, ...(data.settings || {}) },
+            status: cloudStatus
+          };
+        }
+      }
+    }
+  } catch {
+    // API unavailable in static / local preview
+  }
+
+  const localOverride = await readLocalCatalogOverride();
+  if (localOverride && Array.isArray(localOverride.products)) {
+    return {
+      products: localOverride.products,
+      settings: { ...DEFAULT_SETTINGS, ...(localOverride.settings || {}) },
+      status: { mode: 'local', kvConnected: false }
+    };
+  }
+
+  try {
+    const jsonRes = await fetch('data/catalog.json', { cache: 'no-store' });
+    if (jsonRes.ok) {
+      const data = await jsonRes.json();
+      return {
+        products: Array.isArray(data.products) ? data.products : FALLBACK_PRODUCTS,
+        settings: { ...DEFAULT_SETTINGS, ...(data.settings || {}) },
+        status: cloudStatus
+      };
+    }
+  } catch {
+    // e.g. opened directly via file:// protocol
+  }
+
+  return {
+    products: FALLBACK_PRODUCTS,
+    settings: { ...DEFAULT_SETTINGS },
+    status: { mode: 'fallback', kvConnected: false }
+  };
+}
+
+export function formatINR(amount) {
+  const num = Number(amount) || 0;
+  return new Intl.NumberFormat('en-IN').format(num);
+}
+
+export function buildWhatsAppBookingUrl(product, whatsappNumber = DEFAULT_SETTINGS.whatsappNumber) {
+  const digits = String(whatsappNumber || DEFAULT_SETTINGS.whatsappNumber).replace(/\D/g, '');
+  const priceText = formatINR(product.price);
+  const message = [
+    'Hello Saki Collections!',
+    'I would like to book this product.',
+    `Product Name: ${product.name}`,
+    `Price: ₹${priceText}`,
+    'Please confirm availability and payment details.'
+  ].join('\n');
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+}
+
+export function buildWhatsAppChatUrl(text, whatsappNumber = DEFAULT_SETTINGS.whatsappNumber) {
+  const digits = String(whatsappNumber || DEFAULT_SETTINGS.whatsappNumber).replace(/\D/g, '');
+  return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+}
