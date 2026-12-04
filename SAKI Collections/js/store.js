@@ -12,7 +12,6 @@ export const JEWELLERY_CATEGORIES = [
   'Antique Jewellery',
   'Daily Wear Jewellery',
   'Bridal Jewellery',
-  'Rings',
   'Bangles'
 ];
 
