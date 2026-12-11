@@ -265,8 +265,9 @@ export function renderFooter(catalog) {
               <li><a href="jewellery.html?category=Necklaces">Necklaces</a></li>
               <li><a href="jewellery.html?category=Rings">Rings</a></li>
               <li><a href="jewellery.html?category=Black%20Beads">Black Beads</a></li>
-              <li><a href="jewellery.html?category=Antique%20Jewellery">Antique Jewellery</a></li>
-              <li><a href="jewellery.html?category=Bridal%20Jewellery">Bridal Jewellery</a></li>
+              <li><a href="jewellery.html?category=Bracelets">Bracelets</a></li>
+              <li><a href="jewellery.html?category=Ear%20Chains">Ear Chains</a></li>
+              <li><a href="jewellery.html?category=Chokers">Chokers</a></li>
               <li><a href="jewellery.html?category=Bangles">Bangles</a></li>
             </ul>
           </div>
