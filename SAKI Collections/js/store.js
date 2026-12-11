@@ -10,9 +10,9 @@ export const JEWELLERY_CATEGORIES = [
   'Chains',
   'Pendants',
   'Rings',
-  'Antique Jewellery',
-  'Daily Wear Jewellery',
-  'Bridal Jewellery',
+  'Bracelets',
+  'Ear Chains',
+  'Chokers',
   'Bangles'
 ];
 
