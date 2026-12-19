@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SAKI Collections | 1-Gram Gold Jewellery &amp; Traditional Silk Sarees — Your Style, Our Passion.</title>
-  <meta name="description" content="Shop SAKI Collections for exquisite 1-gram gold temple jewellery, jhumkas, bridal sets, black beads, and Kanjivaram, silk, traditional &amp; designer sarees. Book directly on WhatsApp (+91 98491 56281). Prepaid UPI orders only." />
-  <meta name="keywords" content="SAKI Collections, 1 gram gold jewellery, temple jewellery, jhumkas, bridal jewellery, Kanjivaram silk sarees, designer sarees, Secunderabad, Rampally" />
+  <title>SAKI Collections | Jewellery, Sarees, Rakhi, Celebrations &amp; Kids &amp; Toys — Your Style, Our Passion.</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/saki-logo.jpg" />
+  <meta name="description" content="Shop SAKI Collections for exquisite 1-gram gold jewellery, traditional silk sarees, handcrafted rakhi, celebration essentials &amp; kids &amp; toys. Book directly on WhatsApp (+91 98491 56281). Prepaid UPI orders only." />
+  <meta name="keywords" content="SAKI Collections, 1 gram gold jewellery, temple jewellery, jhumkas, Kanjivaram silk sarees, rakhi, celebrations, return gifts, kids toys, Secunderabad, Rampally" />
   <meta property="og:title" content="SAKI Collections — Your Style, Our Passion." />
-  <meta property="og:description" content="Premium 1-gram gold jewellery &amp; traditional Indian sarees. Book instantly on WhatsApp." />
+  <meta property="og:description" content="Jewellery, Sarees, Rakhi, Celebrations &amp; Kids &amp; Toys. Book instantly on WhatsApp." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -36,52 +37,59 @@
   <div id="site-header-mount"></div>
 
   <main>
-    <!-- Hero Promotional Banner -->
-    <section class="hero-section" aria-label="SAKI Collections Featured Showcase">
+    <!-- Hero Promotional Banner Slideshow -->
+    <section class="hero-section" id="hero-slideshow" aria-label="SAKI Collections Featured Showcase">
       <div class="hero-slides">
         <div class="hero-bg-layer">
-          <img id="hero-bg-img" class="hero-bg-img" src="assets/images/hero-jewellery1.jpg" alt="SAKI Collections 1-Gram Gold Temple Jewellery Showcase" />
+          <img id="hero-bg-img" class="hero-bg-img" src="assets/images/hero-jewellery1.jpg" alt="SAKI Collections — All Collections Showcase" />
         </div>
         <div class="hero-overlay"></div>
 
+        <button type="button" id="hero-prev-btn" class="hero-arrow prev" aria-label="Previous slide">‹</button>
+        <button type="button" id="hero-next-btn" class="hero-arrow next" aria-label="Next slide">›</button>
+
         <div class="container hero-content-wrap">
           <div class="hero-content">
-            <h1 class="hero-brand">SAKI <span>Collections</span></h1>
-            <p class="hero-tagline">Your Style, Our Passion.</p>
-            <p class="hero-desc">
+            <h1 id="hero-title" class="hero-brand">SAKI <span>Collections</span></h1>
+            <p id="hero-tagline" class="hero-tagline">Your Style, Our Passion.</p>
+            <p id="hero-desc" class="hero-desc">
             </p>
             <div class="hero-cta-group">
-              <a href="jewellery.html" class="btn btn-gold">Shop Jewellery →</a>
-              <a href="sarees.html" class="btn btn-outline-light">Shop Sarees →</a>
+              <a id="hero-primary-cta" href="#collections-slideshow" class="btn btn-gold">Explore All Items →</a>
+              <a id="hero-secondary-cta" href="jewellery.html" class="btn btn-outline-light">Shop Jewellery →</a>
             </div>
             <div class="hero-trust-row">
             </div>
           </div>
         </div>
 
-        <div class="hero-switcher" aria-label="Banner showcase switcher">
-          <button type="button" class="hero-dot active">Jewellery</button>
-          <button type="button" class="hero-dot">Sarees</button>
+        <div class="hero-switcher" role="tablist" aria-label="Banner showcase switcher">
+          <button type="button" class="hero-dot active" data-slide-index="0">All Items</button>
+          <button type="button" class="hero-dot" data-slide-index="1">Jewellery</button>
+          <button type="button" class="hero-dot" data-slide-index="2">Sarees</button>
+          <button type="button" class="hero-dot" data-slide-index="3">Rakhi</button>
+          <button type="button" class="hero-dot" data-slide-index="4">Celebrations</button>
+          <button type="button" class="hero-dot" data-slide-index="5">Kids &amp; Toys</button>
         </div>
       </div>
     </section>
 
-    <!-- Dual Collection Spotlight -->
+    <!-- All Collections Spotlight -->
     <section class="section">
       <div class="container">
         <div class="section-header">
-          <div class="section-eyebrow">Two Signature Worlds</div>
+          <div class="section-eyebrow">Five Signature Worlds</div>
           <h2 class="section-title">Explore Our Curated Collections</h2>
-          <p class="section-subtitle">Browse bespoke 1-gram gold ornaments and handpicked Indian weaves, designed to complement every occasion.</p>
+          <p class="section-subtitle">Browse 1-gram gold jewellery, handpicked Indian weaves, festive rakhis, celebration gifting, and delightful kids &amp; toys.</p>
         </div>
 
         <div class="collections-dual-grid">
           <a href="jewellery.html" class="collection-showcase-card">
             <img src="assets/images/bridal.jpg" alt="1-Gram Gold Jewellery Collection" loading="lazy" />
             <div class="collection-showcase-body">
-              <span>10 Exclusive Categories</span>
+              <span>11 Exclusive Categories</span>
               <h3>Jewellery Collection</h3>
-              <p>Jhumkas, Earrings, Necklaces, Black Beads, Chains, Pendants, Bracelets, Ear Chains, Chokers &amp; Bangles.</p>
+              <p>Jhumkas, Earrings, Necklaces, Black Beads, Chains, Pendants, Rings, Bracelets, Ear Chains, Chokers &amp; Bangles.</p>
               <span class="btn btn-gold" style="padding:10px 20px;font-size:0.84rem;">Shop Jewellery</span>
             </div>
           </a>
@@ -96,20 +104,71 @@
             </div>
           </a>
         </div>
+
+        <div class="collections-trio-grid">
+          <a href="rakhi.html" class="collection-showcase-card compact">
+            <img src="assets/images/rakhi.svg" alt="Rakhi Collection" loading="lazy" />
+            <div class="collection-showcase-body">
+              <span>6 Festive Styles</span>
+              <h3>Rakhi Collection</h3>
+              <p>Traditional, Designer, Kundan &amp; Pearl, Kids Rakhi, Bhaiya Bhabhi Sets &amp; Hampers.</p>
+              <span class="btn btn-gold" style="padding:9px 18px;font-size:0.82rem;">Shop Rakhi</span>
+            </div>
+          </a>
+
+          <a href="celebrations.html" class="collection-showcase-card compact">
+            <img src="assets/images/celebrations.svg" alt="Celebrations Collection" loading="lazy" />
+            <div class="collection-showcase-body">
+              <span>6 Gifting Picks</span>
+              <h3>Celebrations</h3>
+              <p>Festival Decor, Pooja Essentials, Return Gifts, Gift Hampers, Wedding &amp; Party Supplies.</p>
+              <span class="btn btn-gold" style="padding:9px 18px;font-size:0.82rem;">Shop Celebrations</span>
+            </div>
+          </a>
+
+          <a href="kids-toys.html" class="collection-showcase-card compact">
+            <img src="assets/images/kids-toys.svg" alt="Kids &amp; Toys Collection" loading="lazy" />
+            <div class="collection-showcase-body">
+              <span>6 Little Joys</span>
+              <h3>Kids &amp; Toys</h3>
+              <p>Soft Toys, Educational Toys, Games &amp; Puzzles, Action Figures, Accessories &amp; Return Gifts.</p>
+              <span class="btn btn-gold" style="padding:9px 18px;font-size:0.82rem;">Shop Kids &amp; Toys</span>
+            </div>
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- New Arrivals Section -->
-    <section class="section section-ivory" id="new-arrivals">
+    <!-- Interactive Collection Slideshow (All Items / Jewellery / Sarees / Rakhi / Celebrations / Kids & Toys) -->
+    <section class="section section-ivory" id="collections-slideshow">
       <div class="container">
-        <div class="section-header">
-          <div class="section-eyebrow">Just Landed</div>
-          <h2 class="section-title">New Arrivals</h2>
-          <p class="section-subtitle">Freshly added 1-gram gold jewellery &amp; festive sarees. Tap any piece to inspect details or book immediately on WhatsApp.</p>
+        <div class="section-header" style="margin-bottom:26px;">
+          <div class="section-eyebrow">Showcase Slideshow</div>
+          <h2 class="section-title">All Items &amp; Collections</h2>
+          <p class="section-subtitle">Slide through every item across Jewellery, Sarees, Rakhi, Celebrations &amp; Kids &amp; Toys, or select a category tab below.</p>
         </div>
-        <div id="home-new-arrivals-grid" class="products-grid"></div>
-        <div style="text-align:center;margin-top:34px;">
-          <a href="new-arrivals.html" class="btn btn-outline-maroon">View All New Arrivals →</a>
+
+        <div id="home-slideshow-tabs" class="slideshow-tabs" role="tablist" aria-label="Filter slideshow by collection">
+          <button type="button" class="category-pill active" data-carousel-filter="All">All Items</button>
+          <button type="button" class="category-pill" data-carousel-filter="Jewellery">Jewellery</button>
+          <button type="button" class="category-pill" data-carousel-filter="Sarees">Sarees</button>
+          <button type="button" class="category-pill" data-carousel-filter="Rakhi">Rakhi</button>
+          <button type="button" class="category-pill" data-carousel-filter="Celebrations">Celebrations</button>
+          <button type="button" class="category-pill" data-carousel-filter="Kids & Toys">Kids &amp; Toys</button>
+        </div>
+
+        <div class="home-carousel-wrap" id="home-carousel-wrap">
+          <button type="button" id="carousel-prev-btn" class="carousel-arrow prev" aria-label="Previous items">‹</button>
+          <div id="home-slideshow-viewport" class="home-carousel-viewport">
+            <div id="home-slideshow-track" class="home-carousel-track"></div>
+          </div>
+          <button type="button" id="carousel-next-btn" class="carousel-arrow next" aria-label="Next items">›</button>
+        </div>
+
+        <div id="home-carousel-dots" class="carousel-dots" aria-label="Slideshow page indicators"></div>
+
+        <div style="text-align:center;margin-top:28px;">
+          <a id="home-slideshow-cta" href="search.html" class="btn btn-outline-maroon">View All Items →</a>
         </div>
       </div>
     </section>
@@ -237,7 +296,7 @@
       <h2 class="section-title">Follow SAKI Collections</h2>
 
       <p class="section-subtitle">
-        Discover our latest 	ctions, new arrivals,
+        Discover our latest collections, festive picks,
         exclusive offers and styling inspiration.
         Follow us and stay connected!
       </p>

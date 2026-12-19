@@ -293,14 +293,22 @@ ul {
 }
 
 .brand-crest {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--maroon-800), var(--maroon-950));
-  border: 1.5px solid var(--gold-400);
+  background: #2e030c;
+  overflow: hidden;
   display: grid;
   place-items: center;
-  box-shadow: 0 4px 12px rgba(92, 12, 31, 0.2);
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(92, 12, 31, 0.24);
+}
+
+.brand-crest-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.1);
 }
 
 .brand-text {
@@ -330,7 +338,7 @@ ul {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
 }
 
 .nav-item {
@@ -340,12 +348,13 @@ ul {
 .nav-link {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 10px 13px;
-  font-size: 0.9rem;
+  gap: 4px;
+  padding: 9px 10px;
+  font-size: 0.85rem;
   font-weight: 600;
   color: var(--ink);
   border-radius: 999px;
+  white-space: nowrap;
   transition: color var(--transition), background var(--transition);
 }
 
@@ -434,7 +443,7 @@ ul {
 
 .search-box {
   position: relative;
-  width: 240px;
+  width: 210px;
 }
 
 .search-input {
@@ -766,13 +775,48 @@ ul {
   gap: 7px;
 }
 
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(35, 3, 11, 0.58);
+  border: 1px solid rgba(235, 214, 155, 0.45);
+  color: var(--gold-100);
+  font-size: 1.7rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  transition: background var(--transition), color var(--transition), transform var(--transition);
+}
+
+.hero-arrow:hover {
+  background: var(--gold-400);
+  color: var(--maroon-950);
+  border-color: var(--gold-400);
+}
+
+.hero-arrow.prev {
+  left: 16px;
+}
+
+.hero-arrow.next {
+  right: 16px;
+}
+
 .hero-switcher {
   position: absolute;
   bottom: 22px;
   right: 28px;
   z-index: 4;
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 8px;
+  max-width: calc(100% - 40px);
 }
 
 .hero-dot {
@@ -793,7 +837,7 @@ ul {
 }
 
 /* ==========================================================================
-   Page Banner (Jewellery / Sarees / New Arrivals / Contact)
+   Page Banner (Jewellery / Sarees / Rakhi / Celebrations / Kids & Toys / Contact)
    ========================================================================== */
 .page-hero {
   background: linear-gradient(135deg, var(--maroon-950), var(--maroon-800));
@@ -837,6 +881,37 @@ ul {
   font-size: 0.98rem;
 }
 
+.page-hero-ig-wrap {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+}
+
+.page-hero-ig-wrap:empty {
+  display: none;
+}
+
+.page-hero-ig-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(235, 214, 155, 0.55);
+  color: var(--gold-100);
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.page-hero-ig-btn:hover {
+  background: var(--gold-400);
+  color: var(--maroon-950);
+  border-color: var(--gold-400);
+  transform: translateY(-2px);
+}
+
 /* ==========================================================================
    Sections & Category Spotlights
    ========================================================================== */
@@ -859,6 +934,116 @@ ul {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 24px;
+}
+
+.collections-trio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.collection-showcase-card.compact {
+  min-height: 270px;
+  padding: 26px;
+}
+
+.collection-showcase-card.compact .collection-showcase-body h3 {
+  font-size: 1.65rem;
+}
+
+/* Home Interactive Collections Slideshow */
+.slideshow-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.home-carousel-wrap {
+  position: relative;
+  padding: 0 22px;
+}
+
+.home-carousel-viewport {
+  overflow: hidden;
+  padding: 8px 2px 14px;
+}
+
+.home-carousel-track {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.carousel-slide {
+  flex: 0 0 calc((100% - 60px) / 4);
+  min-width: 0;
+  display: flex;
+}
+
+.carousel-slide > .product-card {
+  width: 100%;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 1px solid var(--border-strong);
+  color: var(--maroon-900);
+  font-size: 1.6rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-sm);
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.carousel-arrow:hover {
+  background: var(--maroon-800);
+  color: var(--gold-300);
+  border-color: var(--maroon-800);
+}
+
+.carousel-arrow.prev {
+  left: -4px;
+}
+
+.carousel-arrow.next {
+  right: -4px;
+}
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  transition: width 0.22s ease, background 0.22s ease;
+}
+
+.carousel-dot.active {
+  width: 28px;
+  background: var(--maroon-800);
+}
+
+.collection-slide-card .product-media img {
+  background: var(--ivory);
 }
 
 .collection-showcase-card {
@@ -1950,7 +2135,7 @@ ul {
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
-@media (max-width: 1120px) {
+@media (max-width: 1200px) {
   .main-nav {
     display: none;
   }
@@ -1969,9 +2154,18 @@ ul {
   .social-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+  .carousel-slide {
+    flex: 0 0 calc((100% - 40px) / 3);
+  }
 }
 
 @media (max-width: 1023px) {
+  .collections-trio-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .carousel-slide {
+    flex: 0 0 calc((100% - 20px) / 2);
+  }
   .products-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
@@ -1995,8 +2189,8 @@ ul {
     gap: 10px;
   }
   .brand-crest {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
   }
   .brand-name {
     font-size: 1.18rem;
@@ -2016,8 +2210,40 @@ ul {
   .hero-overlay {
     background: linear-gradient(180deg, rgba(35, 3, 11, 0.85) 0%, rgba(43, 4, 14, 0.88) 100%);
   }
-  .collections-dual-grid {
+  .collections-dual-grid,
+  .collections-trio-grid {
     grid-template-columns: 1fr;
+  }
+  .hero-arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 1.3rem;
+  }
+  .hero-arrow.prev {
+    left: 8px;
+  }
+  .hero-arrow.next {
+    right: 8px;
+  }
+  .hero-switcher {
+    right: 12px;
+    left: 12px;
+    bottom: 14px;
+    justify-content: center;
+  }
+  .home-carousel-wrap {
+    padding: 0 6px;
+  }
+  .carousel-arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 1.3rem;
+  }
+  .carousel-arrow.prev {
+    left: 0;
+  }
+  .carousel-arrow.next {
+    right: 0;
   }
   /* Strictly 2 products per row on mobile */
   .products-grid {
@@ -2061,5 +2287,11 @@ ul {
   }
   .floating-whatsapp {
     padding: 13px;
+  }
+}
+
+@media (max-width: 639px) {
+  .carousel-slide {
+    flex: 0 0 100%;
   }
 }

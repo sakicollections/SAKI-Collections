@@ -5,7 +5,11 @@
 import {
   JEWELLERY_CATEGORIES,
   SAREE_CATEGORIES,
+  RAKHI_CATEGORIES,
+  CELEBRATIONS_CATEGORIES,
+  KIDS_TOYS_CATEGORIES,
   formatINR,
+  getAllInstagramLinks,
   getProductImages,
   getPrimaryProductImage,
   getProductCode,
@@ -22,12 +26,14 @@ export function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+export const INSTAGRAM_ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>`;
+
 const WHATSAPP_ICON = `<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.51 2 2.04 6.47 2.04 11.99c0 1.76.46 3.48 1.33 5L2 22l5.15-1.35a9.95 9.95 0 0 0 4.88 1.27h.01c5.51 0 9.98-4.47 9.98-9.98A9.98 9.98 0 0 0 12.03 2Zm5.8 14.15c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.26-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.59.83 2.03.9 2.18.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.14.47.12.64-.07.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.01.96.3.15.49.22.56.34.07.13.07.72-.17 1.4Z"/></svg>`;
 
 export function renderHeader(activePage, catalog) {
   const settings = catalog.settings;
   const waHref = buildWhatsAppChatUrl(
-    'Hello Saki Collections! I would like to enquire about your Jewellery and Sarees.',
+    'Hello Saki Collections! I would like to enquire about your Jewellery, Sarees, Rakhi, Celebrations, and Kids & Toys.',
     settings.whatsappNumber
   );
 
@@ -37,6 +43,18 @@ export function renderHeader(activePage, catalog) {
 
   const sareeLinks = SAREE_CATEGORIES.map(
     (cat) => `<a href="sarees.html?category=${encodeURIComponent(cat)}">${escapeHtml(cat)}</a>`
+  ).join('');
+
+  const rakhiLinks = RAKHI_CATEGORIES.map(
+    (cat) => `<a href="rakhi.html?category=${encodeURIComponent(cat)}">${escapeHtml(cat)}</a>`
+  ).join('');
+
+  const celebrationsLinks = CELEBRATIONS_CATEGORIES.map(
+    (cat) => `<a href="celebrations.html?category=${encodeURIComponent(cat)}">${escapeHtml(cat)}</a>`
+  ).join('');
+
+  const kidsToysLinks = KIDS_TOYS_CATEGORIES.map(
+    (cat) => `<a href="kids-toys.html?category=${encodeURIComponent(cat)}">${escapeHtml(cat)}</a>`
   ).join('');
 
   const headerHost = document.getElementById('site-header-mount');
@@ -50,10 +68,7 @@ export function renderHeader(activePage, catalog) {
       <div class="container header-inner">
         <a href="index.html" class="brand-logo" aria-label="SAKI Collections Home">
           <span class="brand-crest" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
-              <path d="M18 3L22.5 11.5L32 13L25 19.5L26.8 29L18 24.4L9.2 29L11 19.5L4 13L13.5 11.5L18 3Z" stroke="#EBD69B" stroke-width="1.8" fill="rgba(235,214,155,0.18)"/>
-              <circle cx="18" cy="17.5" r="4" fill="#EBD69B"/>
-            </svg>
+            <img src="assets/images/saki-logo.jpg" alt="" class="brand-crest-img" />
           </span>
           <span class="brand-text">
             <span class="brand-name">SAKI Collections</span>
@@ -86,7 +101,34 @@ export function renderHeader(activePage, catalog) {
             </div>
           </div>
           <div class="nav-item">
-            <a href="new-arrivals.html" class="nav-link ${activePage === 'new-arrivals' ? 'active' : ''}">New Arrivals</a>
+            <a href="rakhi.html" class="nav-link ${activePage === 'rakhi' ? 'active' : ''}">
+              Rakhi
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
+            </a>
+            <div class="nav-dropdown" role="menu">
+              ${rakhiLinks}
+              <a href="rakhi.html" class="dropdown-all">View All Rakhi →</a>
+            </div>
+          </div>
+          <div class="nav-item">
+            <a href="celebrations.html" class="nav-link ${activePage === 'celebrations' ? 'active' : ''}">
+              Celebrations
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
+            </a>
+            <div class="nav-dropdown" role="menu">
+              ${celebrationsLinks}
+              <a href="celebrations.html" class="dropdown-all">View All Celebrations →</a>
+            </div>
+          </div>
+          <div class="nav-item">
+            <a href="kids-toys.html" class="nav-link ${activePage === 'kids-toys' ? 'active' : ''}">
+              Kids &amp; Toys
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
+            </a>
+            <div class="nav-dropdown" role="menu">
+              ${kidsToysLinks}
+              <a href="kids-toys.html" class="dropdown-all">View All Kids &amp; Toys →</a>
+            </div>
           </div>
           <div class="nav-item">
             <a href="contact.html" class="nav-link ${activePage === 'contact' ? 'active' : ''}">Contact Us</a>
@@ -95,7 +137,7 @@ export function renderHeader(activePage, catalog) {
 
         <div class="header-actions">
           <div class="search-box">
-            <input type="search" id="global-search-input" class="search-input" placeholder="Search jewellery, sarees..." aria-label="Search products" autocomplete="off" />
+            <input type="search" id="global-search-input" class="search-input" placeholder="Search jewellery, sarees, rakhi..." aria-label="Search products" autocomplete="off" />
             <button type="button" id="global-search-btn" class="search-btn" aria-label="Submit search">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             </button>
@@ -127,11 +169,16 @@ export function renderHeader(activePage, catalog) {
       </div>
       <div class="mobile-nav-group">
         <a href="index.html" class="mobile-nav-link">Home</a>
-        <a href="new-arrivals.html" class="mobile-nav-link">New Arrivals</a>
         <a href="jewellery.html" class="mobile-nav-link">All Jewellery</a>
         <div class="mobile-sublinks">${jewelleryLinks}</div>
         <a href="sarees.html" class="mobile-nav-link">All Sarees</a>
         <div class="mobile-sublinks">${sareeLinks}</div>
+        <a href="rakhi.html" class="mobile-nav-link">Rakhi</a>
+        <div class="mobile-sublinks">${rakhiLinks}</div>
+        <a href="celebrations.html" class="mobile-nav-link">Celebrations</a>
+        <div class="mobile-sublinks">${celebrationsLinks}</div>
+        <a href="kids-toys.html" class="mobile-nav-link">Kids &amp; Toys</a>
+        <div class="mobile-sublinks">${kidsToysLinks}</div>
         <a href="contact.html" class="mobile-nav-link">Contact Us</a>
       </div>
       <div style="margin-top:auto;padding-top:16px;border-top:1px solid var(--border);">
@@ -250,7 +297,7 @@ export function renderFooter(catalog) {
             <div class="footer-brand-name">SAKI Collections</div>
             <div class="footer-tagline">Your Style, Our Passion.</div>
             <p class="footer-about">
-              Curated 1-gram gold temple &amp; bridal jewellery alongside traditional, silk, and designer sarees from Rampally, Secunderabad. Prepaid orders via PhonePe, Google Pay &amp; UPI with dedicated WhatsApp booking assistance.
+              Curated 1-gram gold jewellery, traditional &amp; silk sarees, rakhi, celebration essentials, and kids &amp; toys from Rampally, Secunderabad. Prepaid orders via PhonePe, Google Pay &amp; UPI with dedicated WhatsApp booking assistance.
             </p>
             <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="padding:9px 18px;font-size:0.82rem;">
               ${WHATSAPP_ICON} Book on WhatsApp
@@ -286,9 +333,11 @@ export function renderFooter(catalog) {
           </div>
 
           <div>
-            <h3 class="footer-heading">Policies &amp; Support</h3>
+            <h3 class="footer-heading">Shop More</h3>
             <ul class="footer-links">
-              <li><a href="new-arrivals.html">New Arrivals</a></li>
+              <li><a href="rakhi.html">Rakhi</a></li>
+              <li><a href="celebrations.html">Celebrations</a></li>
+              <li><a href="kids-toys.html">Kids &amp; Toys</a></li>
               <li><a href="contact.html">Contact Us</a></li>
               <li><a href="policies.html#privacy">Privacy Policy</a></li>
               <li><a href="policies.html#terms">Terms &amp; Conditions</a></li>
@@ -303,8 +352,12 @@ export function renderFooter(catalog) {
             <ul class="footer-links">
               <li><a href="${waHref}" target="_blank" rel="noopener noreferrer">WhatsApp: ${escapeHtml(s.phoneDisplay)}</a></li>
               <li><a href="mailto:${escapeHtml(s.email)}">${escapeHtml(s.email)}</a></li>
-              <li><a href="${escapeHtml(s.instagramJewels)}" target="_blank" rel="noopener noreferrer">Instagram: @${escapeHtml(s.instagramJewelsHandle)}</a></li>
-              <li><a href="${escapeHtml(s.instagramSarees)}" target="_blank" rel="noopener noreferrer">Instagram: @${escapeHtml(s.instagramSareesHandle)}</a></li>
+              ${getAllInstagramLinks(s)
+                .map(
+                  (ig) =>
+                    `<li><a href="${escapeHtml(ig.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ig.label)}: @${escapeHtml(ig.handle)}</a></li>`
+                )
+                .join('')}
               <li><a href="${escapeHtml(s.youtubeUrl)}" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
               <li><a href="${escapeHtml(s.facebookUrl)}" target="_blank" rel="noopener noreferrer">Facebook Page</a></li>
               <li><a href="${escapeHtml(s.whatsappChannelUrl)}" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a></li>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="cbg" cx="72%" cy="46%" r="65%">
+      <stop offset="0%" stop-color="#6e1429"/>
+      <stop offset="55%" stop-color="#3f0614"/>
+      <stop offset="100%" stop-color="#1f0209"/>
+    </radialGradient>
+    <radialGradient id="cglow" cx="72%" cy="45%" r="36%">
+      <stop offset="0%" stop-color="#ffcf70" stop-opacity="0.4"/>
+      <stop offset="55%" stop-color="#cfa94a" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#cfa94a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff2bd"/>
+      <stop offset="40%" stop-color="#e3bc58"/>
+      <stop offset="80%" stop-color="#aa7f20"/>
+      <stop offset="100%" stop-color="#f7df94"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0.5" y1="1" x2="0.5" y2="0">
+      <stop offset="0%" stop-color="#ff7b00"/>
+      <stop offset="55%" stop-color="#ffd040"/>
+      <stop offset="100%" stop-color="#fffbe0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#cbg)"/>
+  <rect width="1600" height="900" fill="url(#cglow)"/>
+  <!-- Festive Garland Arc -->
+  <path d="M720 0 Q1160 210 1600 0" fill="none" stroke="url(#gold)" stroke-width="4" stroke-dasharray="10 8" opacity="0.7"/>
+  <g fill="url(#gold)" opacity="0.8">
+    <circle cx="880" cy="70" r="14"/><circle cx="1010" cy="100" r="18"/>
+    <circle cx="1160" cy="108" r="20"/><circle cx="1310" cy="100" r="18"/><circle cx="1440" cy="70" r="14"/>
+  </g>
+  <!-- Decorative Mandala -->
+  <g stroke="#e6c778" stroke-opacity="0.14" fill="none">
+    <circle cx="1150" cy="520" r="340" stroke-width="1.5" stroke-dasharray="6 10"/>
+    <circle cx="1150" cy="520" r="260" stroke-width="1"/>
+  </g>
+  <!-- Grand Gift Hamper Box -->
+  <g transform="translate(1040, 420)">
+    <rect x="-120" y="-10" width="240" height="190" rx="16" fill="#5e0d22" stroke="url(#gold)" stroke-width="4"/>
+    <rect x="-132" y="-42" width="264" height="44" rx="10" fill="#73122b" stroke="url(#gold)" stroke-width="4"/>
+    <rect x="-20" y="-42" width="40" height="222" fill="url(#gold)"/>
+    <rect x="-120" y="65" width="240" height="32" fill="url(#gold)"/>
+    <!-- Ribbon Bow -->
+    <path d="M0 -42 C-60 -110, -105 -45, -18 -42 Z" fill="url(#gold)"/>
+    <path d="M0 -42 C60 -110, 105 -45, 18 -42 Z" fill="url(#gold)"/>
+    <circle cx="0" cy="-42" r="16" fill="#fff0b8"/>
+  </g>
+  <!-- Glowing Festive Diya -->
+  <g transform="translate(1310, 565)">
+    <ellipse cx="0" cy="58" rx="92" ry="16" fill="#180107" opacity="0.5"/>
+    <path d="M-85 0 C-70 68, 70 68, 85 0 C45 20, -45 20, -85 0 Z" fill="url(#gold)" stroke="#fff4c4" stroke-width="2"/>
+    <path d="M-82 0 C-20 -20, 20 -20, 82 0 C35 16, -35 16, -82 0 Z" fill="#8f1a33"/>
+    <path d="M0 -10 C-28 -55, -16 -108, 0 -132 C16 -108, 28 -55, 0 -10 Z" fill="url(#flame)"/>
+    <circle cx="0" cy="-62" r="46" fill="#ffd966" opacity="0.22"/>
+  </g>
+  <!-- Sparkles -->
+  <g fill="#f7de95" opacity="0.8">
+    <path d="M890 300 l8 -18 l8 18 l18 8 l-18 8 l-8 18 l-8 -18 l-18 -8 z"/>
+    <path d="M1390 280 l9 -20 l9 20 l20 9 l-20 9 l-9 20 l-9 -20 l-20 -9 z"/>
+    <path d="M1210 230 l6 -14 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6 z"/>
+  </g>
+</svg>

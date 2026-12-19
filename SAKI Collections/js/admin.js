@@ -1,11 +1,12 @@
 import {
-  JEWELLERY_CATEGORIES,
-  SAREE_CATEGORIES,
+  COLLECTIONS_CONFIG,
+  COLLECTION_NAMES,
+  getCollectionConfig,
+  extractInstagramHandle,
   MAX_PRODUCT_IMAGES,
   loadCatalog,
   writeLocalCatalogOverride,
   getProductImages,
-  getPrimaryProductImage,
   getProductCode,
   formatINR
 } from './store.js';
@@ -149,16 +150,20 @@ function updateStats() {
   document.getElementById('stat-total').textContent = state.products.length;
   document.getElementById('stat-jewellery').textContent = state.products.filter((p) => p.collection === 'Jewellery').length;
   document.getElementById('stat-sarees').textContent = state.products.filter((p) => p.collection === 'Sarees').length;
-  document.getElementById('stat-new').textContent = state.products.filter((p) => p.isNewArrival).length;
+  document.getElementById('stat-rakhi').textContent = state.products.filter((p) => p.collection === 'Rakhi').length;
+  document.getElementById('stat-celebrations').textContent = state.products.filter((p) => p.collection === 'Celebrations').length;
+  document.getElementById('stat-kids-toys').textContent = state.products.filter((p) => p.collection === 'Kids & Toys').length;
   document.getElementById('stat-oos').textContent = state.products.filter((p) => p.outOfStock).length;
 }
 
 function populateCategoryFilter() {
   const select = document.getElementById('admin-category-filter');
   let cats = [];
-  if (state.activeTab === 'Jewellery') cats = JEWELLERY_CATEGORIES;
-  else if (state.activeTab === 'Sarees') cats = SAREE_CATEGORIES;
-  else cats = [...JEWELLERY_CATEGORIES, ...SAREE_CATEGORIES];
+  if (COLLECTIONS_CONFIG[state.activeTab]) {
+    cats = COLLECTIONS_CONFIG[state.activeTab].categories;
+  } else {
+    cats = COLLECTION_NAMES.flatMap((name) => COLLECTIONS_CONFIG[name].categories);
+  }
 
   select.innerHTML =
     '<option value="All">All Categories</option>' +
@@ -173,7 +178,7 @@ function renderProductsTable() {
   const tbody = document.getElementById('admin-products-tbody');
   let list = [...state.products];
 
-  if (state.activeTab === 'Jewellery' || state.activeTab === 'Sarees') {
+  if (COLLECTIONS_CONFIG[state.activeTab]) {
     list = list.filter((p) => p.collection === state.activeTab);
   }
   if (state.categoryFilter !== 'All') {
@@ -302,7 +307,7 @@ function renderProductsTable() {
 
 function populateEditorCategories(collection, selectedCat = '') {
   const catSelect = document.getElementById('edit-prod-category');
-  const list = collection === 'Sarees' ? SAREE_CATEGORIES : JEWELLERY_CATEGORIES;
+  const list = getCollectionConfig(collection).categories;
   catSelect.innerHTML = list.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
   if (selectedCat && list.includes(selectedCat)) {
     catSelect.value = selectedCat;
@@ -370,9 +375,8 @@ function renderEditorPhotosGrid() {
 }
 
 function getDefaultCategoryImage(collection, category) {
-  if (collection === 'Sarees') return 'assets/images/saree-silk.svg';
-  if (category === 'Rings') return 'assets/images/rings.svg';
-  return 'assets/images/jhumkas.svg';
+  if (collection === 'Jewellery' && category === 'Rings') return 'assets/images/rings.svg';
+  return getCollectionConfig(collection).defaultImage;
 }
 
 function openProductModal(product = null) {
@@ -412,7 +416,7 @@ function openProductModal(product = null) {
     idInput.value = '';
     nameInput.value = '';
     codeInput.value = '';
-    colSelect.value = state.activeTab === 'Sarees' ? 'Sarees' : 'Jewellery';
+    colSelect.value = COLLECTIONS_CONFIG[state.activeTab] ? state.activeTab : 'Jewellery';
     const initialCat = state.categoryFilter !== 'All' ? state.categoryFilter : '';
     populateEditorCategories(colSelect.value, initialCat);
     priceInput.value = '';
@@ -439,6 +443,9 @@ function loadSettingsIntoForm() {
   document.getElementById('set-location').value = s.location || '';
   document.getElementById('set-ig-jewels').value = s.instagramJewels || '';
   document.getElementById('set-ig-sarees').value = s.instagramSarees || '';
+  document.getElementById('set-ig-rakhi').value = s.instagramRakhi || '';
+  document.getElementById('set-ig-celebrations').value = s.instagramCelebrations || '';
+  document.getElementById('set-ig-kids-toys').value = s.instagramKidsToys || '';
   document.getElementById('set-youtube').value = s.youtubeUrl || '';
   document.getElementById('set-facebook').value = s.facebookUrl || '';
   document.getElementById('set-wa-channel').value = s.whatsappChannelUrl || '';
@@ -649,7 +656,7 @@ async function initAdmin() {
       ? state.editorImages.slice(0, MAX_PRODUCT_IMAGES)
       : [getDefaultCategoryImage(collection, category)];
 
-    const productId = existingId || `${collection === 'Sarees' ? 'sar' : 'jwl'}-${Date.now().toString(36)}`;
+    const productId = existingId || `${getCollectionConfig(collection).idPrefix}-${Date.now().toString(36)}`;
     const enteredCode = (document.getElementById('edit-prod-code').value || '').trim();
     const existingProduct = existingId ? state.products.find((p) => p.id === existingId) : null;
 
@@ -686,14 +693,27 @@ async function initAdmin() {
   // Settings Save
   document.getElementById('admin-settings-form').addEventListener('submit', async (e) => {
     e.preventDefault();
+    const igJewelsUrl = document.getElementById('set-ig-jewels').value.trim();
+    const igSareesUrl = document.getElementById('set-ig-sarees').value.trim();
+    const igRakhiUrl = document.getElementById('set-ig-rakhi').value.trim();
+    const igCelebrationsUrl = document.getElementById('set-ig-celebrations').value.trim();
+    const igKidsToysUrl = document.getElementById('set-ig-kids-toys').value.trim();
     state.settings = {
       ...state.settings,
       phoneDisplay: document.getElementById('set-phone').value.trim(),
       whatsappNumber: document.getElementById('set-wa-num').value.replace(/\D/g, ''),
       email: document.getElementById('set-email').value.trim(),
       location: document.getElementById('set-location').value.trim(),
-      instagramJewels: document.getElementById('set-ig-jewels').value.trim(),
-      instagramSarees: document.getElementById('set-ig-sarees').value.trim(),
+      instagramJewels: igJewelsUrl,
+      instagramJewelsHandle: extractInstagramHandle(igJewelsUrl),
+      instagramSarees: igSareesUrl,
+      instagramSareesHandle: extractInstagramHandle(igSareesUrl),
+      instagramRakhi: igRakhiUrl,
+      instagramRakhiHandle: extractInstagramHandle(igRakhiUrl),
+      instagramCelebrations: igCelebrationsUrl,
+      instagramCelebrationsHandle: extractInstagramHandle(igCelebrationsUrl),
+      instagramKidsToys: igKidsToysUrl,
+      instagramKidsToysHandle: extractInstagramHandle(igKidsToysUrl),
       youtubeUrl: document.getElementById('set-youtube').value.trim(),
       facebookUrl: document.getElementById('set-facebook').value.trim(),
       whatsappChannelUrl: document.getElementById('set-wa-channel').value.trim()

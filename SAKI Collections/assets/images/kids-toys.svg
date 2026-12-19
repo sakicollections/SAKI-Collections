@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <radialGradient id="iv" cx="50%" cy="42%" r="65%"><stop offset="0%" stop-color="#fffdf9"/><stop offset="100%" stop-color="#efe4d3"/></radialGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff0b3"/><stop offset="40%" stop-color="#d7af4c"/><stop offset="80%" stop-color="#a57c1f"/><stop offset="100%" stop-color="#f4da88"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ecd0aa"/><stop offset="100%" stop-color="#bf8b56"/></linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#iv)"/>
+  <ellipse cx="400" cy="635" rx="220" ry="30" fill="#d8c6ae" opacity="0.45"/>
+  <!-- Teddy Bear -->
+  <g transform="translate(400, 390)">
+    <circle cx="-90" cy="-130" r="42" fill="url(#b)"/>
+    <circle cx="-90" cy="-130" r="24" fill="#f7e1c3"/>
+    <circle cx="90" cy="-130" r="42" fill="url(#b)"/>
+    <circle cx="90" cy="-130" r="24" fill="#f7e1c3"/>
+    <ellipse cx="0" cy="100" rx="112" ry="125" fill="url(#b)"/>
+    <ellipse cx="0" cy="112" rx="68" ry="76" fill="#fbf0de"/>
+    <circle cx="0" cy="-65" r="92" fill="url(#b)"/>
+    <ellipse cx="0" cy="-42" rx="35" ry="27" fill="#fbf0de"/>
+    <circle cx="-32" cy="-78" r="9" fill="#3a161c"/>
+    <circle cx="32" cy="-78" r="9" fill="#3a161c"/>
+    <circle cx="-29" cy="-81" r="3" fill="#ffffff"/>
+    <circle cx="35" cy="-81" r="3" fill="#ffffff"/>
+    <ellipse cx="0" cy="-50" rx="12" ry="8" fill="#4f1e26"/>
+    <path d="M0 18 L-38 0 L-38 36 Z" fill="#5c0c1f"/>
+    <path d="M0 18 L38 0 L38 36 Z" fill="#5c0c1f"/>
+    <circle cx="0" cy="18" r="9" fill="url(#g)"/>
+    <ellipse cx="-110" cy="60" rx="34" ry="58" transform="rotate(22 -110 60)" fill="url(#b)"/>
+    <ellipse cx="110" cy="60" rx="34" ry="58" transform="rotate(-22 110 60)" fill="url(#b)"/>
+    <ellipse cx="-64" cy="208" rx="44" ry="32" fill="url(#b)"/>
+    <ellipse cx="64" cy="208" rx="44" ry="32" fill="url(#b)"/>
+  </g>
+  <g transform="translate(185, 545) rotate(-8)">
+    <rect x="-46" y="-46" width="92" height="92" rx="14" fill="url(#g)" stroke="#9a721a" stroke-width="2.5"/>
+    <text x="0" y="18" text-anchor="middle" font-family="Georgia, serif" font-size="48" font-weight="700" fill="#420715">A</text>
+  </g>
+  <g transform="translate(615, 545) rotate(9)">
+    <rect x="-44" y="-44" width="88" height="88" rx="14" fill="#5c0c1f" stroke="url(#g)" stroke-width="3"/>
+    <text x="0" y="16" text-anchor="middle" font-family="Georgia, serif" font-size="44" font-weight="700" fill="#f7df94">★</text>
+  </g>
+</svg>

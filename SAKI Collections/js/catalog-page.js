@@ -1,8 +1,13 @@
-import { loadCatalog, JEWELLERY_CATEGORIES, SAREE_CATEGORIES } from './store.js';
-import { renderHeader, renderFooter, renderProductGrid, escapeHtml } from './ui.js';
+import {
+  loadCatalog,
+  COLLECTION_NAMES,
+  getCollectionConfig,
+  getCollectionInstagram
+} from './store.js';
+import { renderHeader, renderFooter, renderProductGrid, INSTAGRAM_ICON, escapeHtml } from './ui.js';
 
 async function initCatalogPage() {
-  const mode = document.body.dataset.pageMode || 'jewellery'; // 'jewellery' | 'sarees' | 'new-arrivals' | 'search'
+  const mode = document.body.dataset.pageMode || 'jewellery'; // 'jewellery' | 'sarees' | 'rakhi' | 'celebrations' | 'kids-toys' | 'search'
   const catalog = await loadCatalog();
 
   renderHeader(mode, catalog);
@@ -29,20 +34,27 @@ async function initCatalogPage() {
 
   let baseProducts = catalog.products;
   let categories = [];
+  const isSearchMode = mode === 'search';
+  const activeCollectionConfig = isSearchMode ? null : getCollectionConfig(mode);
 
-  if (mode === 'jewellery') {
-    baseProducts = catalog.products.filter((p) => p.collection === 'Jewellery');
-    categories = ['All', ...JEWELLERY_CATEGORIES];
-  } else if (mode === 'sarees') {
-    baseProducts = catalog.products.filter((p) => p.collection === 'Sarees');
-    categories = ['All', ...SAREE_CATEGORIES];
-  } else if (mode === 'new-arrivals') {
-    baseProducts = catalog.products.filter((p) => p.isNewArrival);
-    categories = ['All', 'Jewellery', 'Sarees'];
-  } else if (mode === 'search') {
-    categories = ['All', 'Jewellery', 'Sarees'];
+  if (isSearchMode) {
+    categories = ['All', ...COLLECTION_NAMES];
     if (heroTitle && queryText) {
       heroTitle.textContent = `Search Results for "${queryText}"`;
+    }
+  } else {
+    baseProducts = catalog.products.filter((p) => p.collection === activeCollectionConfig.key);
+    categories = ['All', ...activeCollectionConfig.categories];
+
+    const igMount = document.getElementById('collection-instagram-mount');
+    const ig = getCollectionInstagram(activeCollectionConfig.key, catalog.settings);
+    if (igMount && ig.url) {
+      igMount.innerHTML = `
+        <a href="${escapeHtml(ig.url)}" target="_blank" rel="noopener noreferrer" class="page-hero-ig-btn">
+          ${INSTAGRAM_ICON}
+          <span>Follow ${escapeHtml(activeCollectionConfig.key)}: @${escapeHtml(ig.handle)}</span>
+        </a>
+      `;
     }
   }
 
@@ -50,10 +62,7 @@ async function initCatalogPage() {
     if (!pillsContainer) return;
     pillsContainer.innerHTML = categories
       .map((cat) => {
-        const isSelected =
-          mode === 'new-arrivals' || mode === 'search'
-            ? activeCollection === cat
-            : activeCategory === cat;
+        const isSelected = isSearchMode ? activeCollection === cat : activeCategory === cat;
         return `<button type="button" class="category-pill ${isSelected ? 'active' : ''}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`;
       })
       .join('');
@@ -61,7 +70,7 @@ async function initCatalogPage() {
     pillsContainer.querySelectorAll('.category-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
         const chosen = btn.dataset.cat;
-        if (mode === 'new-arrivals' || mode === 'search') {
+        if (isSearchMode) {
           activeCollection = chosen;
         } else {
           activeCategory = chosen;
@@ -79,19 +88,17 @@ async function initCatalogPage() {
   function applyFiltersAndRender() {
     let list = [...baseProducts];
 
-    if (mode === 'jewellery' || mode === 'sarees') {
+    if (!isSearchMode) {
       if (activeCategory !== 'All') {
         list = list.filter((p) => p.category.toLowerCase() === activeCategory.toLowerCase());
       }
       if (heroTitle && activeCategory !== 'All') {
         heroTitle.textContent = activeCategory;
       } else if (heroTitle) {
-        heroTitle.textContent = mode === 'jewellery' ? '1-Gram Gold Jewellery Collection' : 'Signature Saree Collection';
+        heroTitle.textContent = activeCollectionConfig.title;
       }
-    } else {
-      if (activeCollection !== 'All') {
-        list = list.filter((p) => p.collection === activeCollection);
-      }
+    } else if (activeCollection !== 'All') {
+      list = list.filter((p) => p.collection === activeCollection);
     }
 
     if (queryText) {

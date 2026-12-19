@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact Us | SAKI Collections</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/saki-logo.jpg" />
   <meta name="description" content="Contact SAKI Collections in Rampally, Secunderabad, Telangana 501301. Phone &amp; WhatsApp: +91 98491 56281. Email: sakicollections.official@gmail.com." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -92,6 +93,9 @@
                 <select id="inq-interest" class="form-control">
                   <option value="1-Gram Gold Jewellery">1-Gram Gold Jewellery</option>
                   <option value="Sarees Collection">Sarees Collection</option>
+                  <option value="Rakhi Collection">Rakhi Collection</option>
+                  <option value="Celebrations Collection">Celebrations Collection</option>
+                  <option value="Kids &amp; Toys Collection">Kids &amp; Toys Collection</option>
                   <option value="Bridal Jewellery Set">Bridal Jewellery Set</option>
                   <option value="Order Status / Payment Query">Order Status / Payment Query</option>
                 </select>
@@ -116,7 +120,7 @@
   <div id="site-footer-mount"></div>
 
   <script type="module">
-    import { loadCatalog, buildWhatsAppChatUrl } from './js/store.js';
+    import { loadCatalog, getAllInstagramLinks, buildWhatsAppChatUrl } from './js/store.js';
     import { renderHeader, renderFooter, escapeHtml } from './js/ui.js';
 
     const catalog = await loadCatalog();
@@ -131,9 +135,14 @@
     document.getElementById('contact-location-text').textContent = s.location;
 
     const socialLinks = document.getElementById('contact-social-links');
+    const igButtons = getAllInstagramLinks(s)
+      .map(
+        (ig) =>
+          `<a href="${escapeHtml(ig.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-maroon" style="padding:8px 14px;font-size:0.8rem;">${escapeHtml(ig.key)}: @${escapeHtml(ig.handle)}</a>`
+      )
+      .join('');
     socialLinks.innerHTML = `
-      <a href="${escapeHtml(s.instagramJewels)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-maroon" style="padding:8px 14px;font-size:0.8rem;">IG: @${escapeHtml(s.instagramJewelsHandle)}</a>
-      <a href="${escapeHtml(s.instagramSarees)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-maroon" style="padding:8px 14px;font-size:0.8rem;">IG: @${escapeHtml(s.instagramSareesHandle)}</a>
+      ${igButtons}
       <a href="${escapeHtml(s.youtubeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-maroon" style="padding:8px 14px;font-size:0.8rem;">YouTube</a>
       <a href="${escapeHtml(s.facebookUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-maroon" style="padding:8px 14px;font-size:0.8rem;">Facebook</a>
       <a href="${escapeHtml(s.whatsappChannelUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="padding:8px 14px;font-size:0.8rem;">WhatsApp Channel</a>

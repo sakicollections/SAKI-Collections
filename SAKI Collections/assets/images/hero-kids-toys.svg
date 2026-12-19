@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="kbg" cx="72%" cy="48%" r="65%">
+      <stop offset="0%" stop-color="#6b152c"/>
+      <stop offset="55%" stop-color="#3c0614"/>
+      <stop offset="100%" stop-color="#1e0209"/>
+    </radialGradient>
+    <radialGradient id="kglow" cx="72%" cy="48%" r="36%">
+      <stop offset="0%" stop-color="#f7da8a" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#cfa94a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff2bd"/>
+      <stop offset="45%" stop-color="#e3bc58"/>
+      <stop offset="100%" stop-color="#b48826"/>
+    </linearGradient>
+    <linearGradient id="bear" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3d8b2"/>
+      <stop offset="100%" stop-color="#c99762"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#kbg)"/>
+  <rect width="1600" height="900" fill="url(#kglow)"/>
+  <g stroke="#e6c778" stroke-opacity="0.14" fill="none">
+    <circle cx="1150" cy="450" r="350" stroke-width="1.5" stroke-dasharray="6 10"/>
+    <circle cx="1150" cy="450" r="270" stroke-width="1"/>
+  </g>
+  <!-- Cute Plush Teddy Silhouette -->
+  <g transform="translate(1150, 440)">
+    <circle cx="-86" cy="-126" r="40" fill="url(#bear)"/>
+    <circle cx="-86" cy="-126" r="22" fill="#e8c391"/>
+    <circle cx="86" cy="-126" r="40" fill="url(#bear)"/>
+    <circle cx="86" cy="-126" r="22" fill="#e8c391"/>
+    <ellipse cx="0" cy="95" rx="108" ry="122" fill="url(#bear)"/>
+    <ellipse cx="0" cy="108" rx="64" ry="74" fill="#fae7cc"/>
+    <circle cx="0" cy="-65" r="88" fill="url(#bear)"/>
+    <ellipse cx="0" cy="-42" rx="34" ry="26" fill="#fae7cc"/>
+    <circle cx="-30" cy="-78" r="9" fill="#3a161c"/>
+    <circle cx="30" cy="-78" r="9" fill="#3a161c"/>
+    <circle cx="-27" cy="-81" r="3" fill="#ffffff"/>
+    <circle cx="33" cy="-81" r="3" fill="#ffffff"/>
+    <ellipse cx="0" cy="-50" rx="11" ry="8" fill="#4f1e26"/>
+    <!-- Gold Bowtie -->
+    <path d="M0 16 L-36 0 L-36 32 Z" fill="url(#gold)"/>
+    <path d="M0 16 L36 0 L36 32 Z" fill="url(#gold)"/>
+    <circle cx="0" cy="16" r="9" fill="#fff3c4"/>
+    <!-- Arms & Feet -->
+    <ellipse cx="-106" cy="58" rx="34" ry="56" transform="rotate(24 -106 58)" fill="url(#bear)"/>
+    <ellipse cx="106" cy="58" rx="34" ry="56" transform="rotate(-24 106 58)" fill="url(#bear)"/>
+    <ellipse cx="-62" cy="200" rx="42" ry="32" fill="url(#bear)"/>
+    <ellipse cx="62" cy="200" rx="42" ry="32" fill="url(#bear)"/>
+  </g>
+  <!-- Playful Wooden Blocks -->
+  <g transform="translate(880, 560)">
+    <rect x="-46" y="-46" width="92" height="92" rx="14" fill="url(#gold)" stroke="#fff3c4" stroke-width="2"/>
+    <text x="0" y="16" text-anchor="middle" font-family="Georgia, serif" font-size="48" font-weight="700" fill="#420715">A</text>
+  </g>
+  <g transform="translate(1410, 560) rotate(10)">
+    <rect x="-44" y="-44" width="88" height="88" rx="14" fill="#8f1a33" stroke="url(#gold)" stroke-width="3"/>
+    <text x="0" y="16" text-anchor="middle" font-family="Georgia, serif" font-size="44" font-weight="700" fill="#f7df94">★</text>
+  </g>
+  <!-- Floating Stars -->
+  <g fill="#f7de95" opacity="0.82">
+    <path d="M940 240 l10 -22 l10 22 l22 10 l-22 10 l-10 22 l-10 -22 l-22 -10 z"/>
+    <path d="M1370 230 l8 -18 l8 18 l18 8 l-18 8 l-8 18 l-8 -18 l-18 -8 z"/>
+    <path d="M1320 360 l6 -14 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6 z"/>
+  </g>
+</svg>

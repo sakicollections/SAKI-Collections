@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Dashboard | SAKI Collections</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/saki-logo.jpg" />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,7 +15,10 @@
 <body class="admin-body">
   <header class="admin-topbar">
     <div class="container admin-topbar-inner">
-      <div style="display:flex;align-items:center;gap:14px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="brand-crest" style="width:40px;height:40px;" aria-hidden="true">
+          <img src="assets/images/saki-logo.jpg" alt="" class="brand-crest-img" />
+        </span>
         <a href="index.html" class="brand-name" style="color:var(--white);font-size:1.45rem;">SAKI Collections</a>
         <span style="font-size:0.78rem;color:var(--gold-300);text-transform:uppercase;letter-spacing:0.14em;font-weight:700;">Admin Dashboard</span>
       </div>
@@ -32,7 +36,7 @@
     <div class="admin-login-card">
       <div class="section-eyebrow" style="margin-bottom:6px;">Store Owner Access</div>
       <h1 class="font-display" style="font-size:2rem;color:var(--maroon-900);margin-bottom:6px;">Admin Sign In</h1>
-      <p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:20px;">Manage products, upload photos, update ₹ prices, and control Jewellery &amp; Saree collections.</p>
+      <p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:20px;">Manage products, upload photos, update ₹ prices, and control Jewellery, Sarees, Rakhi, Celebrations &amp; Kids &amp; Toys collections.</p>
 
       <form id="admin-login-form" class="form-grid">
         <div class="form-group">
@@ -58,7 +62,9 @@
         <div class="stat-card"><div class="stat-label">Total Products</div><div id="stat-total" class="stat-value">0</div></div>
         <div class="stat-card"><div class="stat-label">Jewellery</div><div id="stat-jewellery" class="stat-value">0</div></div>
         <div class="stat-card"><div class="stat-label">Sarees</div><div id="stat-sarees" class="stat-value">0</div></div>
-        <div class="stat-card"><div class="stat-label">New Arrivals</div><div id="stat-new" class="stat-value">0</div></div>
+        <div class="stat-card"><div class="stat-label">Rakhi</div><div id="stat-rakhi" class="stat-value">0</div></div>
+        <div class="stat-card"><div class="stat-label">Celebrations</div><div id="stat-celebrations" class="stat-value">0</div></div>
+        <div class="stat-card"><div class="stat-label">Kids &amp; Toys</div><div id="stat-kids-toys" class="stat-value">0</div></div>
         <div class="stat-card"><div class="stat-label">Out of Stock</div><div id="stat-oos" class="stat-value">0</div></div>
       </div>
 
@@ -68,6 +74,9 @@
             <button type="button" class="admin-tab active" data-tab="all">All Products</button>
             <button type="button" class="admin-tab" data-tab="Jewellery">Jewellery</button>
             <button type="button" class="admin-tab" data-tab="Sarees">Sarees</button>
+            <button type="button" class="admin-tab" data-tab="Rakhi">Rakhi</button>
+            <button type="button" class="admin-tab" data-tab="Celebrations">Celebrations</button>
+            <button type="button" class="admin-tab" data-tab="Kids & Toys">Kids &amp; Toys</button>
             <button type="button" class="admin-tab" data-tab="settings">Social &amp; Store Settings</button>
           </div>
 
@@ -138,12 +147,28 @@
             <div class="form-row-2">
               <div class="form-group">
                 <label for="set-ig-jewels">Instagram Jewellery URL</label>
-                <input type="url" id="set-ig-jewels" class="form-control" required />
+                <input type="url" id="set-ig-jewels" class="form-control" placeholder="https://www.instagram.com/..." />
               </div>
               <div class="form-group">
                 <label for="set-ig-sarees">Instagram Sarees URL</label>
-                <input type="url" id="set-ig-sarees" class="form-control" required />
+                <input type="url" id="set-ig-sarees" class="form-control" placeholder="https://www.instagram.com/..." />
               </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="set-ig-rakhi">Instagram Rakhi URL</label>
+                <input type="url" id="set-ig-rakhi" class="form-control" placeholder="https://www.instagram.com/..." />
+              </div>
+              <div class="form-group">
+                <label for="set-ig-celebrations">Instagram Celebrations URL</label>
+                <input type="url" id="set-ig-celebrations" class="form-control" placeholder="https://www.instagram.com/..." />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="set-ig-kids-toys">Instagram Kids &amp; Toys URL</label>
+              <input type="url" id="set-ig-kids-toys" class="form-control" placeholder="https://www.instagram.com/..." />
             </div>
 
             <div class="form-group">
@@ -215,6 +240,9 @@
             <select id="edit-prod-collection" class="form-control" required>
               <option value="Jewellery">Jewellery</option>
               <option value="Sarees">Sarees</option>
+              <option value="Rakhi">Rakhi</option>
+              <option value="Celebrations">Celebrations</option>
+              <option value="Kids & Toys">Kids &amp; Toys</option>
             </select>
           </div>
           <div class="form-group">

@@ -25,6 +25,145 @@ export const SAREE_CATEGORIES = [
   'Festive Sarees'
 ];
 
+export const RAKHI_CATEGORIES = [
+  'Traditional Rakhi',
+  'Designer Rakhi',
+  'Kundan & Pearl Rakhi',
+  'Kids Rakhi',
+  'Bhaiya Bhabhi Sets',
+  'Rakhi Gift Hampers'
+];
+
+export const CELEBRATIONS_CATEGORIES = [
+  'Festival Decor',
+  'Pooja Essentials',
+  'Return Gifts',
+  'Gift Hampers',
+  'Wedding Accessories',
+  'Party Supplies'
+];
+
+export const KIDS_TOYS_CATEGORIES = [
+  'Soft Toys',
+  'Educational Toys',
+  'Games & Puzzles',
+  'Action Figures',
+  'Kids Accessories',
+  'Return Gift Toys'
+];
+
+export const COLLECTIONS_CONFIG = {
+  Jewellery: {
+    key: 'Jewellery',
+    mode: 'jewellery',
+    page: 'jewellery.html',
+    idPrefix: 'jwl',
+    title: '1-Gram Gold Jewellery Collection',
+    shortDesc: 'Temple, bridal, antique & daily-wear 1-gram gold ornaments.',
+    categories: JEWELLERY_CATEGORIES,
+    defaultImage: 'assets/images/jhumkas.svg',
+    heroImage: 'assets/images/hero-jewellery1.jpg',
+    cardImage: 'assets/images/bridal.jpg',
+    instagramUrlKey: 'instagramJewels',
+    instagramHandleKey: 'instagramJewelsHandle',
+    instagramLabel: 'Instagram Jewellery'
+  },
+  Sarees: {
+    key: 'Sarees',
+    mode: 'sarees',
+    page: 'sarees.html',
+    idPrefix: 'sar',
+    title: 'Signature Saree Collection',
+    shortDesc: 'Daily wear, traditional, silk, fancy, designer & festive sarees.',
+    categories: SAREE_CATEGORIES,
+    defaultImage: 'assets/images/saree-silk.svg',
+    heroImage: 'assets/images/hero-sarees.svg',
+    cardImage: 'assets/images/saree-silk1.jpg',
+    instagramUrlKey: 'instagramSarees',
+    instagramHandleKey: 'instagramSareesHandle',
+    instagramLabel: 'Instagram Sarees'
+  },
+  Rakhi: {
+    key: 'Rakhi',
+    mode: 'rakhi',
+    page: 'rakhi.html',
+    idPrefix: 'rkh',
+    title: 'Rakhi Collection',
+    shortDesc: 'Traditional, designer, kundan, kids & Bhaiya Bhabhi rakhi sets.',
+    categories: RAKHI_CATEGORIES,
+    defaultImage: 'assets/images/rakhi.svg',
+    heroImage: 'assets/images/hero-rakhi.svg',
+    cardImage: 'assets/images/rakhi.svg',
+    instagramUrlKey: 'instagramRakhi',
+    instagramHandleKey: 'instagramRakhiHandle',
+    instagramLabel: 'Instagram Rakhi'
+  },
+  Celebrations: {
+    key: 'Celebrations',
+    mode: 'celebrations',
+    page: 'celebrations.html',
+    idPrefix: 'cel',
+    title: 'Celebrations Collection',
+    shortDesc: 'Festival decor, pooja essentials, return gifts & curated hampers.',
+    categories: CELEBRATIONS_CATEGORIES,
+    defaultImage: 'assets/images/celebrations.svg',
+    heroImage: 'assets/images/hero-celebrations.svg',
+    cardImage: 'assets/images/celebrations.svg',
+    instagramUrlKey: 'instagramCelebrations',
+    instagramHandleKey: 'instagramCelebrationsHandle',
+    instagramLabel: 'Instagram Celebrations'
+  },
+  'Kids & Toys': {
+    key: 'Kids & Toys',
+    mode: 'kids-toys',
+    page: 'kids-toys.html',
+    idPrefix: 'kid',
+    title: 'Kids & Toys Collection',
+    shortDesc: 'Soft toys, educational games, kids accessories & return gifts.',
+    categories: KIDS_TOYS_CATEGORIES,
+    defaultImage: 'assets/images/kids-toys.svg',
+    heroImage: 'assets/images/hero-kids-toys.svg',
+    cardImage: 'assets/images/kids-toys.svg',
+    instagramUrlKey: 'instagramKidsToys',
+    instagramHandleKey: 'instagramKidsToysHandle',
+    instagramLabel: 'Instagram Kids & Toys'
+  }
+};
+
+export const COLLECTION_NAMES = Object.keys(COLLECTIONS_CONFIG);
+
+export function getCollectionConfig(collectionOrMode) {
+  if (COLLECTIONS_CONFIG[collectionOrMode]) return COLLECTIONS_CONFIG[collectionOrMode];
+  const byMode = Object.values(COLLECTIONS_CONFIG).find((c) => c.mode === collectionOrMode);
+  return byMode || COLLECTIONS_CONFIG.Jewellery;
+}
+
+export function extractInstagramHandle(url) {
+  if (!url || typeof url !== 'string') return '';
+  try {
+    const parsed = new URL(url.trim());
+    return parsed.pathname.split('/').filter(Boolean)[0] || '';
+  } catch {
+    return '';
+  }
+}
+
+export function getCollectionInstagram(collectionOrMode, settings = DEFAULT_SETTINGS) {
+  const cfg = getCollectionConfig(collectionOrMode);
+  const url = String(settings?.[cfg.instagramUrlKey] || '').trim();
+  const handle = String(settings?.[cfg.instagramHandleKey] || '').trim() || extractInstagramHandle(url);
+  return {
+    key: cfg.key,
+    label: cfg.instagramLabel,
+    url,
+    handle
+  };
+}
+
+export function getAllInstagramLinks(settings = DEFAULT_SETTINGS) {
+  return COLLECTION_NAMES.map((name) => getCollectionInstagram(name, settings)).filter((item) => item.url);
+}
+
 export const DEFAULT_SETTINGS = {
   businessName: 'SAKI Collections',
   tagline: 'Your Style, Our Passion.',
@@ -34,8 +173,14 @@ export const DEFAULT_SETTINGS = {
   location: 'Rampally, Secunderabad, Telangana 501301',
   instagramJewels: 'https://www.instagram.com/saki_jewels.collections/',
   instagramJewelsHandle: 'saki_jewels.collections',
-  instagramSarees: 'https://www.instagram.com/saki_traditional.drapes/',
-  instagramSareesHandle: 'saki_traditional.drapes',
+  instagramSarees: 'https://www.instagram.com/saki_drapes.collections/',
+  instagramSareesHandle: 'saki_drapes.collections',
+  instagramRakhi: '',
+  instagramRakhiHandle: '',
+  instagramCelebrations: '',
+  instagramCelebrationsHandle: '',
+  instagramKidsToys: '',
+  instagramKidsToysHandle: '',
   youtubeUrl: 'https://www.youtube.com/@sakicollections',
   facebookUrl: 'https://www.facebook.com/sakicollections',
   whatsappChannelUrl: 'https://whatsapp.com/channel/0029VaSakiCollections'
@@ -418,7 +563,7 @@ export function getProductImages(product) {
   if (typeof product.image === 'string' && product.image.trim()) {
     return [product.image.trim()];
   }
-  return [product.collection === 'Sarees' ? 'assets/images/saree-silk.svg' : 'assets/images/jhumkas.svg'];
+  return [getCollectionConfig(product.collection).defaultImage];
 }
 
 export function getPrimaryProductImage(product) {
@@ -449,7 +594,7 @@ export function getPublicImageUrl(product) {
   const primary = getPrimaryProductImage(product);
   const origin = getOriginSafe();
   if (primary.startsWith('data:')) {
-    const fallbackPath = product.collection === 'Sarees' ? 'assets/images/saree-silk.svg' : 'assets/images/jhumkas.svg';
+    const fallbackPath = getCollectionConfig(product.collection).defaultImage;
     return `${origin}/${fallbackPath}`;
   }
   try {

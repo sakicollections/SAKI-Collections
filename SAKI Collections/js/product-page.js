@@ -1,6 +1,8 @@
 import {
   loadCatalog,
   formatINR,
+  getCollectionConfig,
+  getCollectionInstagram,
   getProductImages,
   getProductCode,
   getPublicImageUrl,
@@ -13,6 +15,7 @@ import {
   renderProductGrid,
   renderProductGalleryMarkup,
   initProductGallery,
+  INSTAGRAM_ICON,
   escapeHtml
 } from './ui.js';
 
@@ -45,7 +48,8 @@ async function initProductPage() {
     catalog.products.find((p) => p.id === productId || getProductCode(p) === productId) ||
     null;
 
-  const activeNav = product && product.collection === 'Sarees' ? 'sarees' : 'jewellery';
+  const collectionConfig = product ? getCollectionConfig(product.collection) : null;
+  const activeNav = collectionConfig ? collectionConfig.mode : 'home';
   renderHeader(activeNav, catalog);
   renderFooter(catalog);
 
@@ -73,7 +77,7 @@ async function initProductPage() {
 
   updateMetaTags(product);
 
-  const collectionPage = product.collection === 'Sarees' ? 'sarees.html' : 'jewellery.html';
+  const collectionPage = collectionConfig.page;
   const categoryHref = `${collectionPage}?category=${encodeURIComponent(product.category)}`;
 
   if (breadcrumb) {
@@ -93,6 +97,7 @@ async function initProductPage() {
   const isOos = Boolean(product.outOfStock);
   const waLink = buildWhatsAppBookingUrl(product, catalog.settings.whatsappNumber);
   const productUrl = getProductPageUrl(product);
+  const collectionIg = getCollectionInstagram(product.collection, catalog.settings);
 
   root.innerHTML = `
     <div class="product-detail-grid">
@@ -133,6 +138,13 @@ async function initProductPage() {
           }
           <button type="button" id="copy-product-link-btn" class="btn btn-outline-maroon">Copy Link</button>
         </div>
+        ${
+          collectionIg.url
+            ? `<a href="${escapeHtml(collectionIg.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-maroon" style="width:100%;font-size:0.86rem;">
+                ${INSTAGRAM_ICON} Follow ${escapeHtml(product.collection)} on Instagram (@${escapeHtml(collectionIg.handle)})
+              </a>`
+            : ''
+        }
       </div>
     </div>
   `;
