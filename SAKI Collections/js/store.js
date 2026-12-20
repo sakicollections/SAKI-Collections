@@ -173,18 +173,14 @@ export const DEFAULT_SETTINGS = {
   location: 'Rampally, Secunderabad, Telangana 501301',
   "instagramJewels": "https://www.instagram.com/saki_jewels.collections/",
   "instagramJewelsHandle": "saki_jewels.collections",
-
   "instagramSarees": "https://www.instagram.com/saki_drapes.collections/",
   "instagramSareesHandle": "saki_drapes.collections",
-
   "instagramRakhi": "https://www.instagram.com/saki_rakhi.collections/",
   "instagramRakhiHandle": "saki_rakhi.collections",
-
   "instagramCelebrations": "https://www.instagram.com/saki_celebrations.gifts/",
   "instagramCelebrationsHandle": "saki_celebrations.gifts",
-
-"instagramKidsToys": "https://www.instagram.com/saki_toysandplay/",
-"instagramKidsToysHandle": "saki_toysandplay"
+  "instagramKidsToys": "https://www.instagram.com/saki_toysandplay/",
+  "instagramKidsToysHandle": "saki_toysandplay"
   youtubeUrl: 'https://www.youtube.com/@sakicollections',
   facebookUrl: 'https://www.facebook.com/sakicollections',
   whatsappChannelUrl: 'https://whatsapp.com/channel/0029VaSakiCollections'
