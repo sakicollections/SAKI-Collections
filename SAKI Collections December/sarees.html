@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signature Saree Collection | SAKI Collections</title>
+  <meta name="description" content="Shop SAKI Collections Sarees: Daily Wear Sarees, Traditional Sarees, Silk Sarees, Fancy Sarees, Designer Sarees &amp; Festive Sarees." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page-mode="sarees">
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-eyebrow">SAKI Traditional Drapes</div>
+        <h1 id="page-hero-title">Signature Saree Collection</h1>
+        <p>From effortless daily wear drapes to heirloom Kanjivaram silks and festive Banarasi brocades. Book on WhatsApp with prepaid UPI convenience.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div id="category-pills" class="category-pills" role="tablist" aria-label="Saree categories"></div>
+
+          <div class="toolbar-controls">
+            <span id="catalog-count" class="toolbar-count">Loading sarees...</span>
+            <div class="toolbar-right">
+              <input type="search" id="inline-filter-input" class="toolbar-select" placeholder="Filter sarees..." aria-label="Filter sarees by keyword" />
+              <label class="checkbox-label">
+                <input type="checkbox" id="hide-oos-checkbox" />
+                In stock only
+              </label>
+              <select id="catalog-sort" class="toolbar-select" aria-label="Sort products">
+                <option value="featured">Sort: Featured</option>
+                <option value="newest">Sort: Newest First</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="catalog-products-grid" class="products-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script type="module" src="js/catalog-page.js"></script>
+</body>
+</html>

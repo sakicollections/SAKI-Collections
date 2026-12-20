@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Store Policies | SAKI Collections</title>
+  <meta name="description" content="Privacy Policy, Terms &amp; Conditions, Shipping Policy, and Return Policy for SAKI Collections." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page-mode="policies">
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-eyebrow">Customer Trust</div>
+        <h1>Store Policies</h1>
+        <p>Clear guidelines on privacy, prepaid UPI bookings, shipping dispatch, and returns at SAKI Collections.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="policies-layout">
+          <nav class="policy-nav" aria-label="Policy sections">
+            <a href="#privacy">Privacy Policy</a>
+            <a href="#terms">Terms &amp; Conditions</a>
+            <a href="#shipping">Shipping Policy</a>
+            <a href="#returns">Return Policy</a>
+          </nav>
+
+          <div>
+            <article id="privacy" class="policy-article">
+              <h2>Privacy Policy</h2>
+              <p>SAKI Collections ("we", "our") respects your privacy. When you book an item via WhatsApp or contact us at <strong>sakicollections.official@gmail.com</strong>, your name, phone number, and delivery address are used strictly to verify availability, share payment details, and ship your order.</p>
+              <ul>
+                <li>We never sell, rent, or share customer contact information with third-party marketers.</li>
+                <li>All UPI / PhonePe / Google Pay transactions take place directly within your chosen banking or UPI app; SAKI Collections never stores card numbers or UPI PINs.</li>
+                <li>For privacy questions or data removal requests, write to <strong>sakicollections.official@gmail.com</strong> or message <strong>+91 98491 56281</strong>.</li>
+              </ul>
+            </article>
+
+            <article id="terms" class="policy-article">
+              <h2>Terms &amp; Conditions</h2>
+              <p>By browsing or booking products on SAKI Collections, you agree to the following terms:</p>
+              <ul>
+                <li><strong>Prepaid Orders Only:</strong> We accept prepaid payments via PhonePe, Google Pay, and UPI. Cash on Delivery (COD) is not available.</li>
+                <li><strong>WhatsApp Confirmation:</strong> Clicking "Book on WhatsApp" initiates a stock confirmation request. An order is confirmed only after availability is verified by our team and prepaid UPI payment is completed.</li>
+                <li><strong>Pricing &amp; Visuals:</strong> All prices are listed in Indian Rupees (₹). Slight variations in screen brightness or handloom weave texture may occur naturally.</li>
+              </ul>
+            </article>
+
+            <article id="shipping" class="policy-article">
+              <h2>Shipping Policy</h2>
+              <p>Every order is carefully inspected and packed at our Rampally, Secunderabad, Telangana (501301) facility prior to dispatch.</p>
+              <ul>
+                <li><strong>Dispatch Time:</strong> Prepaid confirmed orders are typically dispatched within 1–2 working days.</li>
+                <li><strong>Delivery Timeline:</strong> 3–5 working days across Telangana &amp; Andhra Pradesh, and 5–8 working days across the rest of India depending on courier serviceability.</li>
+                <li><strong>Tracking:</strong> Tracking numbers and courier details are shared directly on WhatsApp once shipped.</li>
+              </ul>
+            </article>
+
+            <article id="returns" class="policy-article">
+              <h2>Return Policy</h2>
+              <p>We strive for 100% satisfaction on every jewellery piece and saree. Because jewellery and traditional drapes are delicate items, returns or exchanges are strictly governed by the following process:</p>
+              <ul>
+                <li><strong>360° Opening Video Mandatory:</strong> A continuous, uncut parcel opening video (from showing the sealed shipping label to unboxing the item) is mandatory for claiming transit damage or wrong item received.</li>
+                <li><strong>Reporting Window:</strong> Any transit issue must be reported on WhatsApp (<strong>+91 98491 56281</strong>) within 24 hours of delivery along with the opening video.</li>
+                <li><strong>Non-Returnable Cases:</strong> Items without an uncut unboxing video, worn/used jewellery, or sarees with detached tags cannot be returned or exchanged.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script type="module">
+    import { loadCatalog } from './js/store.js';
+    import { renderHeader, renderFooter } from './js/ui.js';
+    const catalog = await loadCatalog();
+    renderHeader('policies', catalog);
+    renderFooter(catalog);
+  </script>
+</body>
+</html>
