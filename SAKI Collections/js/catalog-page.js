@@ -2,9 +2,10 @@ import {
   loadCatalog,
   COLLECTION_NAMES,
   getCollectionConfig,
-  getCollectionInstagram
+  getCollectionInstagram,
+  getCollectionWhatsAppChannel
 } from './store.js';
-import { renderHeader, renderFooter, renderProductGrid, INSTAGRAM_ICON, escapeHtml } from './ui.js';
+import { renderHeader, renderFooter, renderProductGrid, INSTAGRAM_ICON, WHATSAPP_ICON, escapeHtml } from './ui.js';
 
 async function initCatalogPage() {
   const mode = document.body.dataset.pageMode || 'jewellery'; // 'jewellery' | 'sarees' | 'rakhi' | 'celebrations' | 'kids-toys' | 'search'
@@ -48,13 +49,26 @@ async function initCatalogPage() {
 
     const igMount = document.getElementById('collection-instagram-mount');
     const ig = getCollectionInstagram(activeCollectionConfig.key, catalog.settings);
-    if (igMount && ig.url) {
-      igMount.innerHTML = `
-        <a href="${escapeHtml(ig.url)}" target="_blank" rel="noopener noreferrer" class="page-hero-ig-btn">
-          ${INSTAGRAM_ICON}
-          <span>Follow ${escapeHtml(activeCollectionConfig.key)}: @${escapeHtml(ig.handle)}</span>
-        </a>
-      `;
+    const waChannel = getCollectionWhatsAppChannel(activeCollectionConfig.key, catalog.settings);
+    if (igMount) {
+      const socialButtons = [];
+      if (ig.url) {
+        socialButtons.push(`
+          <a href="${escapeHtml(ig.url)}" target="_blank" rel="noopener noreferrer" class="page-hero-ig-btn">
+            ${INSTAGRAM_ICON}
+            <span>Follow ${escapeHtml(activeCollectionConfig.key)}: @${escapeHtml(ig.handle)}</span>
+          </a>
+        `);
+      }
+      if (waChannel.url) {
+        socialButtons.push(`
+          <a href="${escapeHtml(waChannel.url)}" target="_blank" rel="noopener noreferrer" class="page-hero-ig-btn page-hero-wa-btn">
+            ${WHATSAPP_ICON}
+            <span>Join ${escapeHtml(activeCollectionConfig.key)} WhatsApp Channel</span>
+          </a>
+        `);
+      }
+      igMount.innerHTML = socialButtons.join('');
     }
   }
 

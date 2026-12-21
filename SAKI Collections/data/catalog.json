@@ -1,4 +1,4 @@
-{
+﻿{
   "settings": {
     "businessName": "SAKI Collections",
     "tagline": "Your Style, Our Passion.",
@@ -18,7 +18,12 @@
     "instagramKidsToysHandle": "saki_toysandplay",
     "youtubeUrl": "https://www.youtube.com/@sakicollections",
     "facebookUrl": "https://www.facebook.com/sakicollections",
-    "whatsappChannelUrl": "https://whatsapp.com/channel/0029VaSakiCollections"
+    "whatsappChannelUrl": "https://whatsapp.com/channel/0029VbE7WgfA89Mg5YnfAr1G",
+    "whatsappChannelJewels": "https://whatsapp.com/channel/0029VbE7WgfA89Mg5YnfAr1G",
+    "whatsappChannelSarees": "https://whatsapp.com/channel/0029Vb9UiYs4yltL668neU3S",
+    "whatsappChannelRakhi": "https://whatsapp.com/channel/0029Vb9eiBU3GJOsM7Su7R34",
+    "whatsappChannelCelebrations": "https://whatsapp.com/channel/0029VbF2D3DBfxo2sVytoZ0o",
+    "whatsappChannelKidsToys": "https://whatsapp.com/channel/0029VbENOEK5Ejy3gvvqWQ15"
   },
   "products": [
     {

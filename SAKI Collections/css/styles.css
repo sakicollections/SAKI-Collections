@@ -888,7 +888,10 @@ ul {
 .page-hero-ig-wrap {
   margin-top: 18px;
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
+  gap: 12px;
 }
 
 .page-hero-ig-wrap:empty {
@@ -914,6 +917,18 @@ ul {
   color: var(--maroon-950);
   border-color: var(--gold-400);
   transform: translateY(-2px);
+}
+
+.page-hero-wa-btn {
+  background: rgba(24, 140, 75, 0.34);
+  border-color: rgba(115, 232, 162, 0.65);
+  color: #ecfdf3;
+}
+
+.page-hero-wa-btn:hover {
+  background: #25d366;
+  color: #0b2e19;
+  border-color: #25d366;
 }
 
 /* ==========================================================================
@@ -2097,8 +2112,148 @@ ul {
 .product-detail-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   margin-top: 4px;
+}
+
+.product-share-btn {
+  flex: 1 1 100%;
+  padding: 12px 20px;
+  font-size: 0.9rem;
+}
+
+.product-social-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.product-social-btn {
+  flex: 1 1 220px;
+  font-size: 0.84rem;
+  padding: 10px 16px;
+}
+
+.btn-outline-wa {
+  border: 1.5px solid var(--whatsapp);
+  color: var(--whatsapp);
+  background: transparent;
+}
+
+.btn-outline-wa:hover {
+  background: var(--whatsapp);
+  color: var(--white);
+}
+
+/* Share Product Modal (Instagram / WhatsApp Status) */
+.share-modal-dialog {
+  max-width: 500px;
+  padding: 26px 24px 22px;
+}
+
+.share-modal-header {
+  padding-right: 36px;
+  margin-bottom: 14px;
+}
+
+.share-format-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.share-format-tabs .category-pill {
+  padding: 7px 14px;
+  font-size: 0.8rem;
+}
+
+.share-preview-stage {
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  margin-bottom: 14px;
+}
+
+.share-preview-loading {
+  font-size: 0.86rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.share-preview-img {
+  max-height: 360px;
+  width: auto;
+  max-width: 100%;
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.share-preview-img.is-square {
+  max-height: 300px;
+}
+
+.share-feedback-msg {
+  display: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--success);
+  background: #ecfdf3;
+  border: 1px solid #b7e4c7;
+  padding: 9px 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.share-feedback-msg.error {
+  color: var(--danger);
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.share-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.share-primary-btn {
+  width: 100%;
+  padding: 13px 18px;
+  font-size: 0.9rem;
+}
+
+.share-secondary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.share-secondary-grid .btn {
+  padding: 10px 12px;
+  font-size: 0.82rem;
+}
+
+.share-wa-full {
+  grid-column: 1 / -1;
+}
+
+.share-modal-hint {
+  margin-top: 12px;
+  font-size: 0.76rem;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.5;
 }
 
 @media (max-width: 960px) {

@@ -449,6 +449,11 @@ function loadSettingsIntoForm() {
   document.getElementById('set-youtube').value = s.youtubeUrl || '';
   document.getElementById('set-facebook').value = s.facebookUrl || '';
   document.getElementById('set-wa-channel').value = s.whatsappChannelUrl || '';
+  document.getElementById('set-wa-channel-jewels').value = s.whatsappChannelJewels || '';
+  document.getElementById('set-wa-channel-sarees').value = s.whatsappChannelSarees || '';
+  document.getElementById('set-wa-channel-rakhi').value = s.whatsappChannelRakhi || '';
+  document.getElementById('set-wa-channel-celebrations').value = s.whatsappChannelCelebrations || '';
+  document.getElementById('set-wa-channel-kids-toys').value = s.whatsappChannelKidsToys || '';
 }
 
 function enterDashboard() {
@@ -716,7 +721,12 @@ async function initAdmin() {
       instagramKidsToysHandle: extractInstagramHandle(igKidsToysUrl),
       youtubeUrl: document.getElementById('set-youtube').value.trim(),
       facebookUrl: document.getElementById('set-facebook').value.trim(),
-      whatsappChannelUrl: document.getElementById('set-wa-channel').value.trim()
+      whatsappChannelUrl: document.getElementById('set-wa-channel').value.trim(),
+      whatsappChannelJewels: document.getElementById('set-wa-channel-jewels').value.trim(),
+      whatsappChannelSarees: document.getElementById('set-wa-channel-sarees').value.trim(),
+      whatsappChannelRakhi: document.getElementById('set-wa-channel-rakhi').value.trim(),
+      whatsappChannelCelebrations: document.getElementById('set-wa-channel-celebrations').value.trim(),
+      whatsappChannelKidsToys: document.getElementById('set-wa-channel-kids-toys').value.trim()
     };
     await persistCatalog();
   });

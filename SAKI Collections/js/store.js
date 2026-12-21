@@ -66,7 +66,9 @@ export const COLLECTIONS_CONFIG = {
     cardImage: 'assets/images/bridal.jpg',
     instagramUrlKey: 'instagramJewels',
     instagramHandleKey: 'instagramJewelsHandle',
-    instagramLabel: 'Instagram Jewellery'
+    instagramLabel: 'Instagram Jewellery',
+    whatsappChannelUrlKey: 'whatsappChannelJewels',
+    whatsappChannelLabel: 'WhatsApp Jewellery'
   },
   Sarees: {
     key: 'Sarees',
@@ -81,7 +83,9 @@ export const COLLECTIONS_CONFIG = {
     cardImage: 'assets/images/saree-silk1.jpg',
     instagramUrlKey: 'instagramSarees',
     instagramHandleKey: 'instagramSareesHandle',
-    instagramLabel: 'Instagram Sarees'
+    instagramLabel: 'Instagram Sarees',
+    whatsappChannelUrlKey: 'whatsappChannelSarees',
+    whatsappChannelLabel: 'WhatsApp Sarees'
   },
   Rakhi: {
     key: 'Rakhi',
@@ -96,7 +100,9 @@ export const COLLECTIONS_CONFIG = {
     cardImage: 'assets/images/rakhi.jpg',
     instagramUrlKey: 'instagramRakhi',
     instagramHandleKey: 'instagramRakhiHandle',
-    instagramLabel: 'Instagram Rakhi'
+    instagramLabel: 'Instagram Rakhi',
+    whatsappChannelUrlKey: 'whatsappChannelRakhi',
+    whatsappChannelLabel: 'WhatsApp Rakhi'
   },
   Celebrations: {
     key: 'Celebrations',
@@ -111,7 +117,9 @@ export const COLLECTIONS_CONFIG = {
     cardImage: 'assets/images/celebrations.jpg',
     instagramUrlKey: 'instagramCelebrations',
     instagramHandleKey: 'instagramCelebrationsHandle',
-    instagramLabel: 'Instagram Celebrations'
+    instagramLabel: 'Instagram Celebrations',
+    whatsappChannelUrlKey: 'whatsappChannelCelebrations',
+    whatsappChannelLabel: 'WhatsApp Celebrations'
   },
   'Kids & Toys': {
     key: 'Kids & Toys',
@@ -126,7 +134,9 @@ export const COLLECTIONS_CONFIG = {
     cardImage: 'assets/images/kids-toys.jpg',
     instagramUrlKey: 'instagramKidsToys',
     instagramHandleKey: 'instagramKidsToysHandle',
-    instagramLabel: 'Instagram Kids & Toys'
+    instagramLabel: 'Instagram Kids & Toys',
+    whatsappChannelUrlKey: 'whatsappChannelKidsToys',
+    whatsappChannelLabel: 'WhatsApp Kids & Toys'
   }
 };
 
@@ -164,6 +174,21 @@ export function getAllInstagramLinks(settings = DEFAULT_SETTINGS) {
   return COLLECTION_NAMES.map((name) => getCollectionInstagram(name, settings)).filter((item) => item.url);
 }
 
+export function getCollectionWhatsAppChannel(collectionOrMode, settings = DEFAULT_SETTINGS) {
+  const cfg = getCollectionConfig(collectionOrMode);
+  const saved = String(settings?.[cfg.whatsappChannelUrlKey] || '').trim();
+  const url = saved || String(DEFAULT_SETTINGS[cfg.whatsappChannelUrlKey] || '').trim();
+  return {
+    key: cfg.key,
+    label: cfg.whatsappChannelLabel,
+    url
+  };
+}
+
+export function getAllWhatsAppChannelLinks(settings = DEFAULT_SETTINGS) {
+  return COLLECTION_NAMES.map((name) => getCollectionWhatsAppChannel(name, settings)).filter((item) => item.url);
+}
+
 export const DEFAULT_SETTINGS = {
   businessName: 'SAKI Collections',
   tagline: 'Your Style, Our Passion.',
@@ -183,7 +208,12 @@ export const DEFAULT_SETTINGS = {
   instagramKidsToysHandle: 'saki_toysandplay',
   youtubeUrl: 'https://www.youtube.com/@SakiCollectionsOfficial',
   facebookUrl: 'https://www.facebook.com/profile.php?id=61597075346653',
-  whatsappChannelUrl: 'https://whatsapp.com/channel/0029VbE7WgfA89Mg5YnfAr1G'
+  whatsappChannelUrl: 'https://whatsapp.com/channel/0029VbE7WgfA89Mg5YnfAr1G',
+  whatsappChannelJewels: 'https://whatsapp.com/channel/0029VbE7WgfA89Mg5YnfAr1G',
+  whatsappChannelSarees: 'https://whatsapp.com/channel/0029Vb9UiYs4yltL668neU3S',
+  whatsappChannelRakhi: 'https://whatsapp.com/channel/0029Vb9eiBU3GJOsM7Su7R34',
+  whatsappChannelCelebrations: 'https://whatsapp.com/channel/0029VbF2D3DBfxo2sVytoZ0o',
+  whatsappChannelKidsToys: 'https://whatsapp.com/channel/0029VbENOEK5Ejy3gvvqWQ15'
 };
 
 export const FALLBACK_PRODUCTS = [
@@ -594,8 +624,7 @@ export function getPublicImageUrl(product) {
   const primary = getPrimaryProductImage(product);
   const origin = getOriginSafe();
   if (primary.startsWith('data:')) {
-    const fallbackPath = getCollectionConfig(product.collection).defaultImage;
-    return `${origin}/${fallbackPath}`;
+    return `${origin}/api/product-image?id=${encodeURIComponent(product.id)}`;
   }
   try {
     return new URL(primary, `${origin}/`).href;
@@ -608,7 +637,6 @@ export function buildWhatsAppBookingUrl(product, whatsappNumber = DEFAULT_SETTIN
   const digits = String(whatsappNumber || DEFAULT_SETTINGS.whatsappNumber).replace(/\D/g, '');
   const priceText = formatINR(product.price);
   const productCode = getProductCode(product);
-  const imageUrl = getPublicImageUrl(product);
   const productUrl = getProductPageUrl(product);
 
   const message = [
@@ -618,7 +646,6 @@ export function buildWhatsAppBookingUrl(product, whatsappNumber = DEFAULT_SETTIN
     `Product: ${product.name}`,
     `Price: ₹${priceText}`,
     `Product Code: ${productCode}`,
-    `Product Image: ${imageUrl}`,
     `View Product: ${productUrl}`,
     '',
     'Please share the ordering details.'

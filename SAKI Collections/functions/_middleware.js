@@ -96,7 +96,7 @@ export async function onRequest(context) {
 
   const primaryImg = getPrimaryImage(product);
   const ogImage = primaryImg.startsWith('data:')
-    ? new URL(`/${getDefaultFallbackImage(product.collection)}`, url.origin).href
+    ? `${url.origin}/api/product-image?id=${encodeURIComponent(product.id)}`
     : new URL(primaryImg, `${url.origin}/`).href;
 
   const ogTitle = `${product.name} — ₹${formatInr(product.price)} | SAKI Collections`;
@@ -125,6 +125,16 @@ export async function onRequest(context) {
       }
     })
     .on('meta[property="og:image"]', {
+      element(el) {
+        el.setAttribute('content', ogImage);
+      }
+    })
+    .on('meta[property="og:image:secure_url"]', {
+      element(el) {
+        el.setAttribute('content', ogImage);
+      }
+    })
+    .on('meta[name="twitter:image"]', {
       element(el) {
         el.setAttribute('content', ogImage);
       }
