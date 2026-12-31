@@ -1,6 +1,8 @@
 /* Cloudflare Pages Function: Serves a product's primary image over HTTP
    so WhatsApp / Instagram link previews (og:image) show the actual product photo
-   even when stored as a base64 data URI in catalog.json or Cloudflare KV. */
+   even when stored as a base64 data URI in catalog.json or stored in Cloudflare R2 / KV. */
+
+import { loadCatalogFromCloud } from '../../lib/cf-storage.js';
 
 function getDefaultFallbackImage(collection) {
   switch (collection) {
@@ -33,15 +35,9 @@ async function loadProductById(id, requestUrl, env) {
 
   let products = [];
 
-  if (env && env.SAKI_KV) {
-    try {
-      const stored = await env.SAKI_KV.get('catalog', 'json');
-      if (stored && Array.isArray(stored.products)) {
-        products = stored.products;
-      }
-    } catch {
-      // fall through
-    }
+  const { data: stored } = await loadCatalogFromCloud(env);
+  if (stored && Array.isArray(stored.products)) {
+    products = stored.products;
   }
 
   if (!products.length && env && env.ASSETS) {

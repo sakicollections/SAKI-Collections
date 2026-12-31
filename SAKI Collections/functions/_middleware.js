@@ -1,5 +1,7 @@
 /* Cloudflare Pages Middleware: Injects dynamic Open Graph metadata for /product.html & /product */
 
+import { loadCatalogFromCloud } from '../lib/cf-storage.js';
+
 function formatInr(amount) {
   const num = Number(amount) || 0;
   return new Intl.NumberFormat('en-IN').format(num);
@@ -36,15 +38,9 @@ async function loadProductById(id, requestUrl, env) {
 
   let products = [];
 
-  if (env && env.SAKI_KV) {
-    try {
-      const stored = await env.SAKI_KV.get('catalog', 'json');
-      if (stored && Array.isArray(stored.products)) {
-        products = stored.products;
-      }
-    } catch {
-      // fall through
-    }
+  const { data: stored } = await loadCatalogFromCloud(env);
+  if (stored && Array.isArray(stored.products)) {
+    products = stored.products;
   }
 
   if (!products.length && env && env.ASSETS) {

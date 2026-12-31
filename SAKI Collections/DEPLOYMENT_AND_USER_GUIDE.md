@@ -33,16 +33,24 @@ Open **`https://yourdomain.com/admin.html`** (or click **Admin Dashboard** in th
    - **Build output directory:** `.`
 4. Click **Save and Deploy**.
 
-### Step B — Enable Persistent Product & Photo Storage (Free Cloudflare KV)
-1. In Cloudflare Dashboard, go to **Storage & Databases → KV** → **Create a namespace** named `saki-collections-store`.
-2. Open your Pages project (`saki-collections`) → **Settings → Functions → KV namespace bindings**:
-   - **Variable name:** `SAKI_KV`
-   - **KV namespace:** `saki-collections-store`
+### Step B — Enable Direct Live Publishing (Cloudflare R2 `product-images` Bucket)
+You only need **one** R2 binding — it stores both your product photos and your live catalog JSON (no 25 MB KV limit):
+1. In Cloudflare Dashboard, go to **R2 Object Storage** and confirm your bucket named `product-images` exists.
+2. Open your Pages project (`saki-collections`) → **Settings → Functions → R2 bucket bindings** → **Add binding**:
+   - **Variable name:** `PRODUCT_IMAGES`
+   - **R2 bucket:** `product-images`
 3. Open **Settings → Environment variables** and add:
    - **Variable name:** `ADMIN_PASSWORD`
    - **Value:** *(your chosen private admin password)*
-4. Go to **Deployments** → **Retry deployment** so the new KV binding and password take effect.
-   - Once active, the Admin Dashboard badge turns green: **Cloud Sync Active (Cloudflare KV)**, and every product, price edit, and uploaded photo persists globally for all visitors.
+   - *(Optional)* **Variable name:** `R2_PUBLIC_URL` — only needed if you turn on public access or attach a custom domain (e.g., `https://images.sakicollections.com`). Without it, photos are automatically served from `/api/image?id=...`.
+4. Go to **Deployments** → **Retry deployment** (or redeploy after pushing the latest files) so the new R2 binding and password take effect.
+   - Once active, the Admin Dashboard badge turns green: **Cloud Sync Active (Cloudflare R2)**.
+   - Every new product upload, photo replacement, price update, toggle, or deletion publishes **immediately to the live website** for all visitors.
+5. **One-Click Migration for Existing Embedded Photos**:
+   - If your existing `data/catalog.json` contains embedded base64 photos, the Admin Dashboard will show a **Move X Photos to R2** button at the top. Click it once to upload all existing photos into `product-images` and publish a lightweight, fast catalog JSON directly to R2.
+   - After migrating, click **Export Backup JSON** to save a slim backup copy of `data/catalog.json`.
+
+*(Legacy `SAKI_KV` bindings remain supported as a fallback if already configured, but R2 takes priority whenever `PRODUCT_IMAGES` is bound.)*
 
 ---
 

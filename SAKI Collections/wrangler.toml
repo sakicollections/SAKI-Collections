@@ -1,9 +1,21 @@
 name = "saki-collections"
+main = "worker.js"
 compatibility_date = "2026-11-01"
-pages_build_output_dir = "."
 
-# Bind a Cloudflare KV namespace named SAKI_KV in the Cloudflare Pages Dashboard:
-# Settings -> Functions -> KV namespace bindings -> Variable name: SAKI_KV
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/product", "/product.html"]
+
+[[r2_buckets]]
+binding = "PRODUCT_IMAGES"
+bucket_name = "product-images"
+
+# Optional: Set R2_PUBLIC_URL in Worker Settings -> Variables and secrets if you enable
+# public access or a custom domain (e.g. https://images.sakicollections.in).
+# Without it, product photos are served automatically through /api/image?id=...
+
+# Optional legacy KV binding (not required when PRODUCT_IMAGES R2 is bound):
 # [[kv_namespaces]]
 # binding = "SAKI_KV"
 # id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"

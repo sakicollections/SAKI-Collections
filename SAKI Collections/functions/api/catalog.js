@@ -1,4 +1,5 @@
 import { verifySessionToken } from '../../lib/cf-auth.js';
+import { getStorageStatus, loadCatalogFromCloud, saveCatalogToCloud } from '../../lib/cf-storage.js';
 
 async function readStaticSeed(request, env) {
   try {
@@ -16,24 +17,23 @@ async function readStaticSeed(request, env) {
 }
 
 export async function onRequestGet({ request, env }) {
-  const hasKV = Boolean(env && env.SAKI_KV);
+  const storage = getStorageStatus(env);
 
-  if (hasKV) {
-    try {
-      const stored = await env.SAKI_KV.get('catalog', 'json');
-      if (stored && Array.isArray(stored.products)) {
-        return Response.json(
-          {
-            products: stored.products,
-            settings: stored.settings || {},
-            updatedAt: stored.updatedAt || null,
-            kvConnected: true
-          },
-          { headers: { 'Cache-Control': 'no-store' } }
-        );
-      }
-    } catch {
-      // fall through to static seed
+  if (storage.cloudConnected) {
+    const { data: stored, source } = await loadCatalogFromCloud(env);
+    if (stored && Array.isArray(stored.products)) {
+      return Response.json(
+        {
+          products: stored.products,
+          settings: stored.settings || {},
+          updatedAt: stored.updatedAt || null,
+          r2Connected: storage.r2Connected,
+          kvConnected: storage.kvConnected,
+          cloudConnected: true,
+          storageMode: source || storage.mode
+        },
+        { headers: { 'Cache-Control': 'no-store' } }
+      );
     }
   }
 
@@ -42,7 +42,10 @@ export async function onRequestGet({ request, env }) {
     {
       products: Array.isArray(seed.products) ? seed.products : [],
       settings: seed.settings || {},
-      kvConnected: hasKV,
+      r2Connected: storage.r2Connected,
+      kvConnected: storage.kvConnected,
+      cloudConnected: storage.cloudConnected,
+      storageMode: storage.mode,
       seededFromStatic: true
     },
     { headers: { 'Cache-Control': 'no-store' } }
@@ -55,11 +58,13 @@ export async function onRequestPost({ request, env }) {
     return Response.json({ ok: false, error: 'Unauthorized. Please log in again.' }, { status: 401 });
   }
 
-  if (!env || !env.SAKI_KV) {
+  const storage = getStorageStatus(env);
+  if (!storage.cloudConnected) {
     return Response.json(
       {
         ok: false,
-        error: 'Cloudflare KV namespace (SAKI_KV) is not bound yet. Bind SAKI_KV in Cloudflare Pages Settings -> Functions.'
+        error:
+          'Cloudflare R2 bucket (PRODUCT_IMAGES) is not bound yet. Bind your "product-images" bucket as PRODUCT_IMAGES in Cloudflare Pages Settings -> Functions -> R2 bucket bindings.'
       },
       { status: 503 }
     );
@@ -77,10 +82,20 @@ export async function onRequestPost({ request, env }) {
       updatedAt: new Date().toISOString()
     };
 
-    await env.SAKI_KV.put('catalog', JSON.stringify(payload));
-    return Response.json({ ok: true, kvConnected: true, updatedAt: payload.updatedAt });
-  } catch {
-    return Response.json({ ok: false, error: 'Failed to save catalog to Cloudflare KV' }, { status: 500 });
+    const saved = await saveCatalogToCloud(env, payload);
+    return Response.json({
+      ok: true,
+      r2Connected: storage.r2Connected,
+      kvConnected: storage.kvConnected,
+      cloudConnected: true,
+      storageMode: saved.target,
+      updatedAt: payload.updatedAt
+    });
+  } catch (err) {
+    return Response.json(
+      { ok: false, error: (err && err.message) || 'Failed to save catalog to Cloudflare storage' },
+      { status: 500 }
+    );
   }
 }
 

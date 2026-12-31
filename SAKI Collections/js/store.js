@@ -510,23 +510,33 @@ export async function clearLocalCatalogOverride() {
 
 /**
  * Loads the live catalog:
- * 1. Tries Cloudflare Pages Function `/api/catalog` (KV-backed persistent cloud store)
+ * 1. Tries Cloudflare Pages Function `/api/catalog` (R2 / KV-backed persistent cloud store)
  * 2. Falls back to `data/catalog.json` + local IndexedDB override (if edited locally)
  * 3. Falls back to built-in FALLBACK_PRODUCTS when opened via `file://`
  */
 export async function loadCatalog() {
-  let cloudStatus = { mode: 'static', kvConnected: false };
+  let cloudStatus = {
+    mode: 'static',
+    r2Connected: false,
+    kvConnected: false,
+    cloudConnected: false
+  };
 
   try {
     const apiRes = await fetch('/api/catalog', { cache: 'no-store' });
     if (apiRes.ok) {
       const data = await apiRes.json();
       if (data && Array.isArray(data.products)) {
+        const r2Connected = Boolean(data.r2Connected);
+        const kvConnected = Boolean(data.kvConnected);
+        const cloudConnected = Boolean(data.cloudConnected || r2Connected || kvConnected);
         cloudStatus = {
-          mode: data.kvConnected ? 'cloud' : 'static',
-          kvConnected: Boolean(data.kvConnected)
+          mode: data.storageMode || (r2Connected ? 'r2' : kvConnected ? 'kv' : 'static'),
+          r2Connected,
+          kvConnected,
+          cloudConnected
         };
-        if (data.kvConnected || data.products.length > 0) {
+        if (cloudConnected || data.products.length > 0) {
           return {
             products: data.products,
             settings: { ...DEFAULT_SETTINGS, ...(data.settings || {}) },
@@ -544,7 +554,7 @@ export async function loadCatalog() {
     return {
       products: localOverride.products,
       settings: { ...DEFAULT_SETTINGS, ...(localOverride.settings || {}) },
-      status: { mode: 'local', kvConnected: false }
+      status: { mode: 'local', r2Connected: false, kvConnected: false, cloudConnected: false }
     };
   }
 
@@ -565,7 +575,7 @@ export async function loadCatalog() {
   return {
     products: FALLBACK_PRODUCTS,
     settings: { ...DEFAULT_SETTINGS },
-    status: { mode: 'fallback', kvConnected: false }
+    status: { mode: 'fallback', r2Connected: false, kvConnected: false, cloudConnected: false }
   };
 }
 

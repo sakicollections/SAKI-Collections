@@ -1,4 +1,5 @@
 import { createSessionToken, getAdminSecret, verifyPassword } from '../../lib/cf-auth.js';
+import { getStorageStatus } from '../../lib/cf-storage.js';
 
 export async function onRequestPost({ request, env }) {
   try {
@@ -10,10 +11,14 @@ export async function onRequestPost({ request, env }) {
     }
 
     const token = await createSessionToken(getAdminSecret(env));
+    const storage = getStorageStatus(env);
     return Response.json({
       ok: true,
       token,
-      kvConnected: Boolean(env && env.SAKI_KV),
+      r2Connected: storage.r2Connected,
+      kvConnected: storage.kvConnected,
+      cloudConnected: storage.cloudConnected,
+      storageMode: storage.mode,
       defaultPasswordActive: !(env && env.ADMIN_PASSWORD)
     });
   } catch {

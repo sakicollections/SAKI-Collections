@@ -18,7 +18,10 @@ const LOCAL_FALLBACK_PASS = 'SAKI@2026';
 let state = {
   products: [],
   settings: {},
+  r2Connected: false,
   kvConnected: false,
+  cloudConnected: false,
+  storageMode: 'static',
   apiAvailable: false,
   token: sessionStorage.getItem(TOKEN_KEY) || '',
   activeTab: 'all',
@@ -26,7 +29,8 @@ let state = {
   searchQuery: '',
   defaultPasswordActive: false,
   editorImages: [],
-  replaceTargetIndex: -1
+  replaceTargetIndex: -1,
+  isMigrating: false
 };
 
 const loginSection = document.getElementById('admin-login-section');
@@ -43,32 +47,132 @@ function showToast(message) {
   setTimeout(() => toastEl.classList.remove('show'), 2800);
 }
 
+function getStorageLabel() {
+  if (state.r2Connected) return 'Cloudflare R2';
+  if (state.kvConnected) return 'Cloudflare KV';
+  return 'Local Preview Mode';
+}
+
+function countEmbeddedDataImages() {
+  let count = 0;
+  for (const p of state.products) {
+    if (Array.isArray(p.images) && p.images.length) {
+      for (const img of p.images) {
+        if (typeof img === 'string' && img.startsWith('data:image/')) count++;
+      }
+    } else if (typeof p.image === 'string' && p.image.startsWith('data:image/')) {
+      count++;
+    }
+  }
+  return count;
+}
+
 function updateStorageUI() {
-  if (state.kvConnected) {
-    storageBadge.textContent = 'Cloud Sync Active (Cloudflare KV)';
+  const storageLabel = getStorageLabel();
+  if (state.cloudConnected) {
+    storageBadge.textContent = `Cloud Sync Active (${storageLabel})`;
     storageBadge.classList.add('cloud');
-    modeBanner.style.display = state.defaultPasswordActive ? 'flex' : 'none';
+
+    const embeddedCount = countEmbeddedDataImages();
+    const notices = [];
+
+    if (embeddedCount > 0 && state.r2Connected) {
+      notices.push(`
+        <span><strong>Speed &amp; Storage Upgrade:</strong> Found <strong>${embeddedCount}</strong> embedded photo${embeddedCount === 1 ? '' : 's'} inside your catalog JSON. Move them to your <code>product-images</code> R2 bucket so your website loads fast and publishes reliably.</span>
+        <button type="button" id="migrate-r2-btn" class="mini-btn save" ${state.isMigrating ? 'disabled' : ''}>${state.isMigrating ? 'Migrating...' : `Move ${embeddedCount} Photos to R2`}</button>
+      `);
+    }
+
     if (state.defaultPasswordActive) {
-      modeBanner.innerHTML = `<span><strong>Security Tip:</strong> You are currently using the default passcode. Set <code>ADMIN_PASSWORD</code> in Cloudflare Pages → Settings → Environment Variables.</span>`;
+      notices.push(
+        `<span><strong>Security Tip:</strong> You are currently using the default passcode. Set <code>ADMIN_PASSWORD</code> in Cloudflare Pages → Settings → Environment Variables.</span>`
+      );
+    }
+
+    if (notices.length > 0) {
+      modeBanner.style.display = 'flex';
+      modeBanner.innerHTML = notices.join('');
+      const migrateBtn = document.getElementById('migrate-r2-btn');
+      if (migrateBtn) {
+        migrateBtn.addEventListener('click', () => migrateEmbeddedImagesToR2(migrateBtn));
+      }
+    } else {
+      modeBanner.style.display = 'none';
     }
   } else {
     storageBadge.textContent = 'Local Preview Mode';
     storageBadge.classList.remove('cloud');
     modeBanner.style.display = 'flex';
     modeBanner.innerHTML = `
-      <span><strong>Local / Static Mode:</strong> Changes save in this browser's persistent IndexedDB so you can test everything immediately. On Cloudflare Pages, bind a free KV namespace named <code>SAKI_KV</code> so edits save globally for all shoppers — or click <strong>Export Backup JSON</strong> to update <code>data/catalog.json</code>.</span>
+      <span><strong>Local / Static Mode:</strong> Changes save in this browser only. On Cloudflare Pages, go to <strong>Settings → Functions → R2 bucket bindings</strong> and bind your <code>product-images</code> bucket with variable name <code>PRODUCT_IMAGES</code> so every upload publishes directly to the live website.</span>
     `;
   }
 }
 
-async function persistCatalog() {
-  // Always update local override for immediate consistency in preview
-  await writeLocalCatalogOverride({
-    products: state.products,
-    settings: state.settings
-  });
+async function migrateEmbeddedImagesToR2(btn) {
+  if (state.isMigrating || !state.r2Connected || !state.token || state.token === 'local-preview-token') return;
 
-  if (state.kvConnected && state.token && state.token !== 'local-preview-token') {
+  const total = countEmbeddedDataImages();
+  if (!total) return;
+
+  if (!confirm(`Move ${total} embedded product photo${total === 1 ? '' : 's'} to your Cloudflare R2 "product-images" bucket and publish the optimized catalog live?`)) {
+    return;
+  }
+
+  state.isMigrating = true;
+  if (btn) btn.disabled = true;
+
+  let done = 0;
+  let failed = 0;
+
+  try {
+    for (const p of state.products) {
+      const imgs = Array.isArray(p.images) && p.images.length
+        ? [...p.images]
+        : (typeof p.image === 'string' && p.image.trim() ? [p.image.trim()] : []);
+
+      let changed = false;
+      for (let i = 0; i < imgs.length; i++) {
+        const src = imgs[i];
+        if (typeof src === 'string' && src.startsWith('data:image/')) {
+          if (btn) btn.textContent = `Uploading ${done + 1} / ${total}...`;
+          try {
+            const uploadedUrl = await uploadImageDataUrl(src);
+            imgs[i] = uploadedUrl;
+            changed = true;
+            done++;
+          } catch (err) {
+            failed++;
+            console.error('Migration upload failed for', p.id, i, err);
+          }
+        }
+      }
+
+      if (changed) {
+        p.images = imgs;
+        p.image = imgs[0] || p.image;
+      }
+    }
+
+    if (btn) btn.textContent = 'Publishing catalog...';
+    await persistCatalog();
+    renderProductsTable();
+
+    if (failed > 0) {
+      alert(`Moved ${done} photo(s) to R2. ${failed} photo(s) failed — you can click the button again to retry the remaining ones.`);
+    } else {
+      showToast(`All ${done} photos moved to Cloudflare R2 & published live!`);
+    }
+  } catch (err) {
+    alert(err.message || 'Migration interrupted. Please try again.');
+  } finally {
+    state.isMigrating = false;
+    updateStorageUI();
+  }
+}
+
+async function persistCatalog() {
+  if (state.cloudConnected && state.token && state.token !== 'local-preview-token') {
     const res = await fetch('/api/catalog', {
       method: 'POST',
       headers: {
@@ -80,7 +184,12 @@ async function persistCatalog() {
         settings: state.settings
       })
     });
-    const data = await res.json();
+    let data = {};
+    try {
+      data = await res.json();
+    } catch {
+      // non-JSON response
+    }
     if (!res.ok || !data.ok) {
       if (res.status === 401) {
         sessionStorage.removeItem(TOKEN_KEY);
@@ -88,13 +197,27 @@ async function persistCatalog() {
         window.location.reload();
         return false;
       }
-      throw new Error(data.error || 'Failed to save to Cloudflare KV');
+      throw new Error(data.error || `Failed to save catalog (HTTP ${res.status})`);
     }
-    showToast('Saved live to Cloudflare KV!');
+    // Best-effort local cache sync; never block live publish on browser quota limits
+    try {
+      await writeLocalCatalogOverride({
+        products: state.products,
+        settings: state.settings
+      });
+    } catch {
+      // ignore local cache quota errors
+    }
+    showToast(`Published live to website (${getStorageLabel()})!`);
+    updateStorageUI();
     return true;
   }
 
-  showToast('Saved persistently in local storage (Export JSON for Git backup)');
+  await writeLocalCatalogOverride({
+    products: state.products,
+    settings: state.settings
+  });
+  showToast('Saved locally in this browser (bind PRODUCT_IMAGES R2 to publish live)');
   return true;
 }
 
@@ -128,7 +251,7 @@ async function compressImageFile(file) {
 }
 
 async function uploadImageDataUrl(dataUrl) {
-  if (state.kvConnected && state.token && state.token !== 'local-preview-token') {
+  if (state.cloudConnected && state.token && state.token !== 'local-preview-token') {
     const res = await fetch('/api/upload', {
       method: 'POST',
       headers: {
@@ -137,9 +260,14 @@ async function uploadImageDataUrl(dataUrl) {
       },
       body: JSON.stringify({ dataUrl })
     });
-    const data = await res.json();
+    let data = {};
+    try {
+      data = await res.json();
+    } catch {
+      // non-JSON response
+    }
     if (!res.ok || !data.ok) {
-      throw new Error(data.error || 'Image upload failed');
+      throw new Error(data.error || `Image upload failed (HTTP ${res.status})`);
     }
     return data.url;
   }
@@ -263,8 +391,14 @@ function renderProductsTable() {
       }
       const item = state.products.find((p) => p.id === id);
       if (!item) return;
+      const prevPrice = item.price;
       item.price = Math.round(nextPrice);
-      await persistCatalog();
+      try {
+        await persistCatalog();
+      } catch (err) {
+        item.price = prevPrice;
+        alert(err.message || 'Could not update price. Please try again.');
+      }
       renderProductsTable();
     });
   });
@@ -276,9 +410,16 @@ function renderProductsTable() {
       const field = cb.dataset.toggle;
       const item = state.products.find((p) => p.id === id);
       if (!item) return;
+      const prevVal = item[field];
       item[field] = cb.checked;
       updateStats();
-      await persistCatalog();
+      try {
+        await persistCatalog();
+      } catch (err) {
+        item[field] = prevVal;
+        updateStats();
+        alert(err.message || 'Could not save change. Please try again.');
+      }
       renderProductsTable();
     });
   });
@@ -297,9 +438,16 @@ function renderProductsTable() {
       const item = state.products.find((p) => p.id === btn.dataset.deleteId);
       if (!item) return;
       if (!confirm(`Delete "${item.name}" permanently from SAKI Collections?`)) return;
+      const prevProducts = state.products;
       state.products = state.products.filter((p) => p.id !== item.id);
       updateStats();
-      await persistCatalog();
+      try {
+        await persistCatalog();
+      } catch (err) {
+        state.products = prevProducts;
+        updateStats();
+        alert(err.message || 'Could not delete product. Please try again.');
+      }
       renderProductsTable();
     });
   });
@@ -471,7 +619,10 @@ async function initAdmin() {
   const catalog = await loadCatalog();
   state.products = catalog.products;
   state.settings = catalog.settings;
-  state.kvConnected = catalog.status.kvConnected;
+  state.r2Connected = Boolean(catalog.status.r2Connected);
+  state.kvConnected = Boolean(catalog.status.kvConnected);
+  state.cloudConnected = Boolean(catalog.status.cloudConnected || state.r2Connected || state.kvConnected);
+  state.storageMode = catalog.status.mode || 'static';
   updateStorageUI();
 
   if (state.token) {
@@ -496,7 +647,10 @@ async function initAdmin() {
         const data = await res.json();
         if (data.ok && data.token) {
           state.token = data.token;
+          state.r2Connected = Boolean(data.r2Connected);
           state.kvConnected = Boolean(data.kvConnected);
+          state.cloudConnected = Boolean(data.cloudConnected || state.r2Connected || state.kvConnected);
+          state.storageMode = data.storageMode || (state.r2Connected ? 'r2' : state.kvConnected ? 'kv' : 'static');
           state.defaultPasswordActive = Boolean(data.defaultPasswordActive);
           sessionStorage.setItem(TOKEN_KEY, data.token);
           enterDashboard();
@@ -657,42 +811,70 @@ async function initAdmin() {
       state.editorImages.push(pendingUrl);
     }
 
-    const finalImages = state.editorImages.length
-      ? state.editorImages.slice(0, MAX_PRODUCT_IMAGES)
-      : [getDefaultCategoryImage(collection, category)];
+    const saveBtn = document.getElementById('editor-save-btn');
+    saveBtn.disabled = true;
+    saveBtn.textContent = 'Publishing...';
 
-    const productId = existingId || `${getCollectionConfig(collection).idPrefix}-${Date.now().toString(36)}`;
-    const enteredCode = (document.getElementById('edit-prod-code').value || '').trim();
-    const existingProduct = existingId ? state.products.find((p) => p.id === existingId) : null;
+    try {
+      let processedImages = state.editorImages.length
+        ? state.editorImages.slice(0, MAX_PRODUCT_IMAGES)
+        : [getDefaultCategoryImage(collection, category)];
 
-    const payload = {
-      ...(existingProduct || {}),
-      id: productId,
-      code: enteredCode || (existingProduct && existingProduct.code) || productId,
-      name: document.getElementById('edit-prod-name').value.trim(),
-      collection,
-      category,
-      price: Math.round(Number(document.getElementById('edit-prod-price').value)),
-      description: document.getElementById('edit-prod-desc').value.trim(),
-      image: finalImages[0],
-      images: finalImages,
-      isNewArrival: document.getElementById('edit-prod-new').checked,
-      isBestSeller: document.getElementById('edit-prod-best').checked,
-      outOfStock: document.getElementById('edit-prod-oos').checked,
-      createdAt: (existingProduct && existingProduct.createdAt) || new Date().toISOString()
-    };
+      // Ensure any embedded base64 photos on this product upload to R2/cloud before saving
+      if (state.cloudConnected && state.token && state.token !== 'local-preview-token') {
+        const uploaded = [];
+        for (const imgSrc of processedImages) {
+          if (typeof imgSrc === 'string' && imgSrc.startsWith('data:image/')) {
+            uploaded.push(await uploadImageDataUrl(imgSrc));
+          } else {
+            uploaded.push(imgSrc);
+          }
+        }
+        processedImages = uploaded;
+        state.editorImages = uploaded;
+      }
 
-    if (existingId) {
-      const idx = state.products.findIndex((p) => p.id === existingId);
-      if (idx >= 0) state.products[idx] = payload;
-    } else {
-      state.products.unshift(payload);
+      const finalImages = processedImages;
+      const productId = existingId || `${getCollectionConfig(collection).idPrefix}-${Date.now().toString(36)}`;
+      const enteredCode = (document.getElementById('edit-prod-code').value || '').trim();
+      const existingProduct = existingId ? state.products.find((p) => p.id === existingId) : null;
+
+      const payload = {
+        ...(existingProduct || {}),
+        id: productId,
+        code: enteredCode || (existingProduct && existingProduct.code) || productId,
+        name: document.getElementById('edit-prod-name').value.trim(),
+        collection,
+        category,
+        price: Math.round(Number(document.getElementById('edit-prod-price').value)),
+        description: document.getElementById('edit-prod-desc').value.trim(),
+        image: finalImages[0],
+        images: finalImages,
+        isNewArrival: document.getElementById('edit-prod-new').checked,
+        isBestSeller: document.getElementById('edit-prod-best').checked,
+        outOfStock: document.getElementById('edit-prod-oos').checked,
+        createdAt: (existingProduct && existingProduct.createdAt) || new Date().toISOString()
+      };
+
+      if (existingId) {
+        const idx = state.products.findIndex((p) => p.id === existingId);
+        if (idx >= 0) state.products[idx] = payload;
+      } else {
+        state.products.unshift(payload);
+      }
+
+      const ok = await persistCatalog();
+      if (ok) {
+        closeProductModal();
+        updateStats();
+        renderProductsTable();
+      }
+    } catch (err) {
+      alert(err.message || 'Could not publish product. Please try again.');
+    } finally {
+      saveBtn.disabled = false;
+      saveBtn.textContent = 'Save Product';
     }
-
-    await persistCatalog();
-    closeProductModal();
-    updateStats();
-    renderProductsTable();
   });
 
   // Settings Save
@@ -728,7 +910,11 @@ async function initAdmin() {
       whatsappChannelCelebrations: document.getElementById('set-wa-channel-celebrations').value.trim(),
       whatsappChannelKidsToys: document.getElementById('set-wa-channel-kids-toys').value.trim()
     };
-    await persistCatalog();
+    try {
+      await persistCatalog();
+    } catch (err) {
+      alert(err.message || 'Could not save settings. Please try again.');
+    }
   });
 
   // Export & Import JSON Backup
